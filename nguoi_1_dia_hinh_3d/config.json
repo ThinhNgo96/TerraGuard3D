@@ -1,0 +1,24 @@
+{
+  "study_area": "Trà Leng – Huyện Nam Trà My, Quảng Nam",
+  "bbox_wgs84": [108.01, 15.16, 108.115, 15.26],
+  "pixel_size_m": 30.0,
+  "slope_score_bins_deg": [10.0, 20.0, 30.0, 40.0],
+  "slope_score_labels": [
+    "1: < 10° (Bằng / thoai thoải)",
+    "2: 10° – 20° (Dốc nhẹ)",
+    "3: 20° – 30° (Dốc trung bình)",
+    "4: 30° – 40° (Dốc mạnh - dễ trượt)",
+    "5: > 40° (Vách dốc đứng - rất nguy hiểm)"
+  ],
+  "tin_target_vertices": 1800,
+  "cross_section_tra_leng": {
+    "name": "Mặt cắt địa hình sườn trượt Thôn 1 – Trà Leng (28/10/2020)",
+    "start_lon": 108.0405,
+    "start_lat": 15.2145,
+    "end_lon": 108.0555,
+    "end_lat": 15.1995,
+    "landslide_lon": 108.0485,
+    "landslide_lat": 15.2062,
+    "samples": 80
+  }
+}

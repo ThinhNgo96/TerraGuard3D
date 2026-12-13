@@ -1,0 +1,6 @@
+score,max_mm,label_vi
+1,25.0,1: ≤ 25 mm (Ít mưa / Khô)
+2,75.0,2: 25 – 75 mm (Mưa vừa)
+3,150.0,3: 75 – 150 mm (Mưa to)
+4,250.0,4: 150 – 250 mm (Mưa rất to)
+5,9999.0,5: > 250 mm (Mưa cực đoan bão Molave)

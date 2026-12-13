@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Option type="Map">
+  <Option type="QString" name="model_name" value="Landslide_MCDA_3_Layers_TraLeng" />
+  <Option type="QString" name="model_group" value="IE402_GIS_3D" />
+  <Option type="Map" name="parameterDefinitions">
+    <Option type="Map" name="slope_score">
+      <Option type="QString" name="name" value="slope_score" />
+      <Option type="QString" name="description" value="Raster điểm Độ dốc (1-5)" />
+      <Option type="QString" name="parameter_type" value="raster" />
+    </Option>
+    <Option type="Map" name="lithology_score">
+      <Option type="QString" name="name" value="lithology_score" />
+      <Option type="QString" name="description" value="Raster điểm Địa chất / Đá (1-5)" />
+      <Option type="QString" name="parameter_type" value="raster" />
+    </Option>
+    <Option type="Map" name="rain_score">
+      <Option type="QString" name="name" value="rain_score" />
+      <Option type="QString" name="description" value="Raster điểm Lượng mưa 3 ngày (1-5)" />
+      <Option type="QString" name="parameter_type" value="raster" />
+    </Option>
+  </Option>
+  <Option type="Map" name="children">
+    <Option type="Map" name="gdal:rastercalculator_1">
+      <Option type="bool" name="active" value="true" />
+      <Option type="QString" name="alg_id" value="gdal:rastercalculator" />
+      <Option type="QString" name="component_description" value="Chồng lớp AHP 3 nhân tố (A*0.4 + B*0.3 + C*0.3)" />
+      <Option type="QString" name="id" value="gdal:rastercalculator_1" />
+      <Option type="Map" name="params">
+        <Option type="List" name="INPUT_A">
+          <Option type="Map">
+            <Option type="int" name="source" value="0" />
+            <Option type="QString" name="parameter_name" value="slope_score" />
+          </Option>
+        </Option>
+        <Option type="List" name="INPUT_B">
+          <Option type="Map">
+            <Option type="int" name="source" value="0" />
+            <Option type="QString" name="parameter_name" value="lithology_score" />
+          </Option>
+        </Option>
+        <Option type="List" name="INPUT_C">
+          <Option type="Map">
+            <Option type="int" name="source" value="0" />
+            <Option type="QString" name="parameter_name" value="rain_score" />
+          </Option>
+        </Option>
+        <Option type="List" name="BAND_A">
+          <Option type="Map">
+            <Option type="int" name="source" value="2" />
+            <Option type="QString" name="static_value" value="1" />
+          </Option>
+        </Option>
+        <Option type="List" name="BAND_B">
+          <Option type="Map">
+            <Option type="int" name="source" value="2" />
+            <Option type="QString" name="static_value" value="1" />
+          </Option>
+        </Option>
+        <Option type="List" name="BAND_C">
+          <Option type="Map">
+            <Option type="int" name="source" value="2" />
+            <Option type="QString" name="static_value" value="1" />
+          </Option>
+        </Option>
+        <Option type="List" name="FORMULA">
+          <Option type="Map">
+            <Option type="int" name="source" value="2" />
+            <Option type="QString" name="static_value" value="A*0.4 + B*0.3 + C*0.3" />
+          </Option>
+        </Option>
+      </Option>
+      <Option type="Map" name="outputs">
+        <Option type="Map" name="lsi_output">
+          <Option type="QString" name="child_id" value="gdal:rastercalculator_1" />
+          <Option type="QString" name="output_name" value="OUTPUT" />
+          <Option type="QString" name="description" value="Bản đồ Chỉ số Nguy cơ Sạt lở (LSI)" />
+        </Option>
+      </Option>
+    </Option>
+  </Option>
+</Option>

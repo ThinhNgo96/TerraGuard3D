@@ -1,0 +1,39 @@
+{
+  "study_area": "Trà Leng – Nam Trà My, Quảng Nam",
+  "ahp_weights": {
+    "slope": 0.40,
+    "lithology": 0.30,
+    "rain": 0.30
+  },
+  "lsi_thresholds": {
+    "low_max": 2.2,
+    "moderate_max": 3.0,
+    "high_max": 3.8
+  },
+  "lithology_classes": [
+    {
+      "code": "Q_al",
+      "name_vi": "Trầm tích sườn tích – aluvi thung lũng Sông Leng",
+      "score": 2,
+      "description": "Đất cát pha – cuội sỏi thung lũng độ dốc thấp, ít bị cắt mái tự nhiên"
+    },
+    {
+      "code": "PR_kd",
+      "name_vi": "Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình)",
+      "score": 3,
+      "description": "Đá phiến mica, gneiss bị phong hóa vỏ trung bình dọc sườn cao"
+    },
+    {
+      "code": "PZ_bg",
+      "name_vi": "Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu",
+      "score": 4,
+      "description": "Vỏ phong hóa dày giàu sét (SoilGrids), dễ bão hòa và trượt nông khi mưa lớn"
+    },
+    {
+      "code": "FZ_tm",
+      "name_vi": "Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng",
+      "score": 5,
+      "description": "Đất đá dập vỡ mạnh, liên kết yếu, tập trung dọc đới đứt gãy và sườn dốc đứng"
+    }
+  ]
+}

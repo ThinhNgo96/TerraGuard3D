@@ -1,0 +1,36 @@
+{
+  "ahp_weights": {
+    "slope": 0.4,
+    "lithology": 0.3,
+    "rain": 0.3
+  },
+  "ahp_cr": 0.0,
+  "clay_pct": 38.1,
+  "soil_source": "ISRIC SoilGrids 2.0 (Regional Survey Baseline)",
+  "lithology_classes": [
+    {
+      "code": "Q_al",
+      "name_vi": "Trầm tích sườn tích – aluvi thung lũng Sông Leng",
+      "score": 2,
+      "description": "Đất cát pha – cuội sỏi thung lũng độ dốc thấp, ít bị cắt mái tự nhiên"
+    },
+    {
+      "code": "PR_kd",
+      "name_vi": "Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình)",
+      "score": 3,
+      "description": "Đá phiến mica, gneiss bị phong hóa vỏ trung bình dọc sườn cao"
+    },
+    {
+      "code": "PZ_bg",
+      "name_vi": "Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu",
+      "score": 4,
+      "description": "Vỏ phong hóa dày giàu sét (SoilGrids), dễ bão hòa và trượt nông khi mưa lớn"
+    },
+    {
+      "code": "FZ_tm",
+      "name_vi": "Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng",
+      "score": 5,
+      "description": "Đất đá dập vỡ mạnh, liên kết yếu, tập trung dọc đới đứt gãy và sườn dốc đứng"
+    }
+  ]
+}

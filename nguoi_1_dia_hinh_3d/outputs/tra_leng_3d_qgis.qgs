@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8'?>
+<qgis projectname="IE402 – Người 1: Địa hình 3D &amp; Mặt cắt Trà Leng" version="3.34.0-Prizren">
+  <homePath path="" />
+  <title>IE402 – Người 1: Địa hình 3D &amp; Mặt cắt Trà Leng</title>
+  <projectCrs>
+    <spatialrefsys nativeFormat="Wkt">
+      <authid>EPSG:32648</authid>
+      <description>WGS 84 / UTM zone 48N</description>
+      <srid>32648</srid>
+    </spatialrefsys>
+  </projectCrs>
+  <mapcanvas annotationsVisible="1" name="theMapCanvas">
+    <units>meters</units>
+    <extent>
+      <xmin>823320.0</xmin>
+      <ymin>1678230.0</ymin>
+      <xmax>834780.0</xmax>
+      <ymax>1689480.0</ymax>
+    </extent>
+    <destinationsrs>
+      <spatialrefsys>
+        <authid>EPSG:32648</authid>
+      </spatialrefsys>
+    </destinationsrs>
+  </mapcanvas>
+  <layer-tree-group>
+    <customproperties />
+    <layer-tree-layer id="dem_tra_leng" name="DEM Trà Leng (30m EPSG:32648)" checked="Qt::Checked" expanded="1" source="./dem_tra_leng_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="slope_score" name="Điểm Độ dốc (1–5)" checked="Qt::Checked" expanded="1" source="./slope_score_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="tin_tra_leng" name="Lưới tam giác TIN 2.5D" checked="Qt::Unchecked" expanded="1" source="./tin_tra_leng.gpkg" providerKey="ogr">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="waterways" name="Mạng lưới sông suối" checked="Qt::Checked" expanded="1" source="./waterways.gpkg" providerKey="ogr">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="roads_3d" name="Mạng lưới giao thông 3D" checked="Qt::Checked" expanded="1" source="./roads_3d.gpkg" providerKey="ogr">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="buildings_3d" name="Công trình 3D (LOD1)" checked="Qt::Checked" expanded="1" source="./buildings_3d_lod1.gpkg" providerKey="ogr">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="cs_line" name="Tuyến mặt cắt Trà Leng (A-B)" checked="Qt::Checked" expanded="1" source="./tra_leng_cross_section_line.gpkg" providerKey="ogr">
+      <customproperties />
+    </layer-tree-layer>
+  </layer-tree-group>
+  <projectlayers>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>dem_tra_leng</id>
+      <datasource>./dem_tra_leng_utm48n.tif</datasource>
+      <layername>DEM Trà Leng (30m EPSG:32648)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandgray" grayBand="1" opacity="1" />
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>slope_score</id>
+      <datasource>./slope_score_utm48n.tif</datasource>
+      <layername>Điểm Độ dốc (1–5)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="vector" geometry="Polygon" autoRefreshEnabled="0">
+      <id>tin_tra_leng</id>
+      <datasource>./tin_tra_leng.gpkg</datasource>
+      <layername>Lưới tam giác TIN 2.5D</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+    <maplayer type="vector" geometry="Line" autoRefreshEnabled="0">
+      <id>waterways</id>
+      <datasource>./waterways.gpkg</datasource>
+      <layername>Mạng lưới sông suối</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+    <maplayer type="vector" geometry="Line" autoRefreshEnabled="0">
+      <id>roads_3d</id>
+      <datasource>./roads_3d.gpkg</datasource>
+      <layername>Mạng lưới giao thông 3D</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+    <maplayer type="vector" geometry="Polygon" autoRefreshEnabled="0">
+      <id>buildings_3d</id>
+      <datasource>./buildings_3d_lod1.gpkg</datasource>
+      <layername>Công trình 3D (LOD1)</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+    <maplayer type="vector" geometry="Line" autoRefreshEnabled="0">
+      <id>cs_line</id>
+      <datasource>./tra_leng_cross_section_line.gpkg</datasource>
+      <layername>Tuyến mặt cắt Trà Leng (A-B)</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+  </projectlayers>
+  <elevation-settings>
+    <terrain-type>dem</terrain-type>
+    <dem-layer>dem_tra_leng</dem-layer>
+    <vertical-scale>1.5</vertical-scale>
+  </elevation-settings>
+  <properties>
+    <Paths>
+      <Absolute type="bool">false</Absolute>
+    </Paths>
+  </properties>
+</qgis>

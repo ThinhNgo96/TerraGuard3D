@@ -1,0 +1,5 @@
+factor,weight,class_code,class_name,score
+lithology,0.3,Q_al,Trầm tích sườn tích – aluvi thung lũng Sông Leng,2
+lithology,0.3,PR_kd,Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình),3
+lithology,0.3,PZ_bg,Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu,4
+lithology,0.3,FZ_tm,Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng,5

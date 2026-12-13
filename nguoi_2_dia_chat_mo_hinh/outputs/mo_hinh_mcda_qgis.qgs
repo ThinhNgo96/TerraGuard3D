@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<qgis projectname="IE402 – Người 2: Địa chất &amp; Mô hình MCDA 3 lớp" version="3.34.0-Prizren">
+  <homePath path="" />
+  <title>IE402 – Người 2: Địa chất &amp; Mô hình MCDA 3 lớp</title>
+  <projectCrs>
+    <spatialrefsys nativeFormat="Wkt">
+      <authid>EPSG:32648</authid>
+      <description>WGS 84 / UTM zone 48N</description>
+      <srid>32648</srid>
+    </spatialrefsys>
+  </projectCrs>
+  <mapcanvas annotationsVisible="1" name="theMapCanvas">
+    <units>meters</units>
+    <extent>
+      <xmin>823320.0</xmin>
+      <ymin>1678230.0</ymin>
+      <xmax>834780.0</xmax>
+      <ymax>1689480.0</ymax>
+    </extent>
+    <destinationsrs>
+      <spatialrefsys>
+        <authid>EPSG:32648</authid>
+      </spatialrefsys>
+    </destinationsrs>
+  </mapcanvas>
+  <layer-tree-group>
+    <customproperties />
+    <layer-tree-layer id="lithology_score" name="Điểm Địa chất / Đá (1–5)" checked="Qt::Unchecked" expanded="1" source="./lithology_score_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="lsi_mock" name="LSI Chạy thử (Mưa mẫu)" checked="Qt::Checked" expanded="1" source="./lsi_mock_test_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="lithology_vec" name="Ranh giới Thạch học (Polygon)" checked="Qt::Checked" expanded="1" source="./lithology_tra_leng.gpkg" providerKey="ogr">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="lsi_molave" name="LSI Bão Molave (26–28/10/2020)" checked="Qt::Checked" expanded="1" source="./lsi_molave_2020_10_26_28_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="lsi_dry" name="LSI Kỳ ít mưa (22–24/10/2020)" checked="Qt::Unchecked" expanded="1" source="./lsi_dry_2020_10_22_24_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+  </layer-tree-group>
+  <projectlayers>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>lithology_score</id>
+      <datasource>./lithology_score_utm48n.tif</datasource>
+      <layername>Điểm Địa chất / Đá (1–5)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>lsi_mock</id>
+      <datasource>./lsi_mock_test_utm48n.tif</datasource>
+      <layername>LSI Chạy thử (Mưa mẫu)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="vector" geometry="Polygon" autoRefreshEnabled="0">
+      <id>lithology_vec</id>
+      <datasource>./lithology_tra_leng.gpkg</datasource>
+      <layername>Ranh giới Thạch học (Polygon)</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>lsi_molave</id>
+      <datasource>./lsi_molave_2020_10_26_28_utm48n.tif</datasource>
+      <layername>LSI Bão Molave (26–28/10/2020)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>lsi_dry</id>
+      <datasource>./lsi_dry_2020_10_22_24_utm48n.tif</datasource>
+      <layername>LSI Kỳ ít mưa (22–24/10/2020)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+  </projectlayers>
+  <properties>
+    <Paths>
+      <Absolute type="bool">false</Absolute>
+    </Paths>
+  </properties>
+</qgis>
