@@ -69,6 +69,16 @@ export const CesiumViewer: React.FC<CesiumViewerProps> = ({
 
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement: { position: Cesium.Cartesian2 }) => {
+      // Chọn đúng tọa độ điểm Z kể cả khi bấm vào mép ký hiệu hoặc nhãn.
+      const picked = viewer.scene.pick(movement.position);
+      if (picked?.id instanceof Cesium.Entity && picked.id.point && picked.id.position) {
+        const position = picked.id.position.getValue(viewer.clock.currentTime);
+        if (position) {
+          const pt = Cesium.Cartographic.fromCartesian(position);
+          onMapClickRef.current(Cesium.Math.toDegrees(pt.longitude), Cesium.Math.toDegrees(pt.latitude));
+          return;
+        }
+      }
       const ray = viewer.camera.getPickRay(movement.position);
       let cartesian: Cesium.Cartesian3 | undefined = viewer.scene.pickPosition(movement.position);
       if (!cartesian && ray) {
@@ -271,13 +281,13 @@ export const CesiumViewer: React.FC<CesiumViewerProps> = ({
       Cesium.Color.fromCssColorString("#ef4444").withAlpha(0.95),
     ];
 
-    for (const feat of bundle.nguoi_1.buildings.features.slice(0, 800)) {
+    for (const feat of bundle.nguoi_1.buildings.features) {
       const geom = feat.geometry as GeoJSON.Polygon;
       if (!geom?.coordinates?.[0]) continue;
       const props = (feat.properties || {}) as Record<string, any>;
       const ring = geom.coordinates[0];
-      const baseZ = sampleMeshZ(ring[0][0], ring[0][1]);
-      const heightM = Number(props.height_m || 7) * Math.max(1, exaggeration * 0.9);
+      const baseZ = (props.base_elev_m - bundle.nguoi_1.metadata.elev_min_m) * exaggeration + 4;
+      const heightM = Number(props.height_m || 7) * exaggeration;
       const tier = riskMap.get(Number(props.osm_id)) ?? 0;
       const flatDeg: number[] = [];
       for (const pt of ring) flatDeg.push(pt[0], pt[1]);
@@ -410,7 +420,7 @@ export const CesiumViewer: React.FC<CesiumViewerProps> = ({
             showBackground: true,
             backgroundColor: Cesium.Color.fromCssColorString("#0f172a").withAlpha(0.82),
             pixelOffset: new Cesium.Cartesian2(0, -16),
-            distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 9500),
+            distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 2200),
             disableDepthTestDistance: Number.POSITIVE_INFINITY,
           },
         });

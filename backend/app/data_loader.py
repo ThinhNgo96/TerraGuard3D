@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any
 
 import geopandas as gpd
-import numpy as np
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 N1_OUT = ROOT_DIR / "nguoi_1_dia_hinh_3d" / "outputs"
@@ -25,7 +24,7 @@ import sys
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from shared.grid_contract import WGS84_SRID, read_utm_geotiff  # noqa: E402
+from shared.grid_contract import WGS84_SRID, grid_cell, read_utm_geotiff  # noqa: E402
 
 
 class TraLengData:
@@ -75,10 +74,7 @@ class TraLengData:
         self.pixel_area_km2 = (30.0 * 30.0) / 1_000_000.0
 
     def sample_utm_rc(self, utm_x: float, utm_y: float) -> tuple[int, int]:
-        inv_tr = ~self.grid["transform"]
-        col, row = inv_tr * (utm_x, utm_y)
-        h, w = self.dem.shape
-        return int(np.clip(round(row), 0, h - 1)), int(np.clip(round(col), 0, w - 1))
+        return grid_cell(self.grid, utm_x, utm_y)
 
 
 @lru_cache(maxsize=1)

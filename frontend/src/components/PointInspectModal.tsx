@@ -21,7 +21,7 @@ export const PointInspectModal: React.FC<PointInspectModalProps> = ({
   if (!point && !crossSection) return null;
 
   return (
-    <div className="pointer-events-none fixed bottom-4 left-[326px] right-[390px] z-30 flex flex-col gap-2 items-center">
+    <div className="pointer-events-none fixed bottom-4 left-3 right-3 lg:left-[326px] lg:right-[390px] z-30 flex flex-col gap-2 items-center">
       {point && (
         <div className="pointer-events-auto w-full max-w-2xl rounded-xl bg-[#0F1623]/95 backdrop-blur-md border border-cyan-500/40 shadow-2xl p-3">
           <div className="flex items-center justify-between mb-2">
@@ -35,7 +35,7 @@ export const PointInspectModal: React.FC<PointInspectModalProps> = ({
               <X className="w-4 h-4" />
             </button>
           </div>
-          <div className="grid grid-cols-4 gap-2 text-[11px]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
             <div className="bg-slate-900/90 rounded-lg p-2 border border-slate-800">
               <div className="text-slate-400 text-[10px]">[N1] DEM / Độ dốc</div>
               <div className="font-mono font-semibold text-white">
@@ -60,7 +60,7 @@ export const PointInspectModal: React.FC<PointInspectModalProps> = ({
             </div>
           </div>
           <div className="mt-1.5 text-[10.5px] text-slate-300">
-            <strong className="text-slate-400">Thạch học:</strong> {point.lithology_vi}
+            <strong className="text-slate-400">Thạch học mô phỏng:</strong> {point.lithology_vi}
           </div>
         </div>
       )}

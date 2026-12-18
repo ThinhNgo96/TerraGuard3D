@@ -55,7 +55,7 @@ export const TeamTabsDrawer: React.FC<TeamTabsDrawerProps> = ({ bundle, analyze 
   }, [bundle]);
 
   return (
-    <aside className="w-[375px] shrink-0 h-full overflow-y-auto bg-[#0F1623]/92 backdrop-blur-md border-l border-slate-800 flex flex-col z-20">
+    <aside className="w-[375px] max-w-screen shrink-0 h-full overflow-y-auto bg-[#0F1623]/92 backdrop-blur-md border-l border-slate-800 flex flex-col z-20">
       {/* 3-Person Tabs */}
       <div className="grid grid-cols-3 border-b border-slate-800 bg-slate-950/70 p-1 gap-1 shrink-0">
         {[
@@ -196,7 +196,7 @@ export const TeamTabsDrawer: React.FC<TeamTabsDrawerProps> = ({ bundle, analyze 
 
             <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-2.5 space-y-1.5">
               <div className="text-[11px] font-semibold text-slate-200">
-                Bảng chấm điểm Địa chất / Nhóm đá (1–5)
+                Điểm thạch học mô phỏng từ DEM và độ dốc
               </div>
               {bundle.nguoi_2.metadata.lithology_classes.map((lc) => (
                 <div key={lc.code} className="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80 text-[10.5px]">
@@ -231,10 +231,10 @@ export const TeamTabsDrawer: React.FC<TeamTabsDrawerProps> = ({ bundle, analyze 
             <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-2.5">
               <div className="flex justify-between items-center mb-1.5">
                 <span className="text-[11px] font-semibold text-slate-200">
-                  Mưa tháng 10/2020 (22–24/10 vs 26–28/10)
+                  Mưa ngày tại tâm · 10/2020
                 </span>
                 <span className="text-[10px] font-mono text-rose-300">
-                  Molave: {bundle.nguoi_3.metadata.molave_mean_mm}mm
+                  TB vùng · {bundle.nguoi_3.metadata.molave_mean_mm} mm
                 </span>
               </div>
               <div className="h-32 w-full">
@@ -254,28 +254,32 @@ export const TeamTabsDrawer: React.FC<TeamTabsDrawerProps> = ({ bundle, analyze 
               </div>
             </div>
 
+            <div className="flex flex-wrap gap-3 text-[11px] text-cyan-300 underline">
+              <a href={bundle.nguoi_3.rain_chart_png_url} target="_blank" rel="noreferrer">Biểu đồ mưa (.png)</a>
+              <a href={bundle.nguoi_3.validation_chart_png_url} target="_blank" rel="noreferrer">Bản đồ kiểm chứng (.png)</a>
+            </div>
             {bundle.nguoi_3.validation && (
               <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-2.5 space-y-2">
                 <div className="text-[11px] font-semibold text-slate-200">
-                  Kiểm chứng trên {bundle.nguoi_3.validation.positive_count} vết sạt lở Bão Molave
+                  Kiểm chứng trên {bundle.nguoi_3.validation.positive_count} vết Molave · trọng số gốc 40/30/30
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
                   <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 p-2">
                     <div className="text-[10px] text-emerald-300">Kỳ ít mưa (22–24/10)</div>
                     <div className="font-mono font-bold text-white">
-                      {bundle.nguoi_3.validation.dry_2020_10_22_24.high_risk_area_km2} km² Cao
+                      {bundle.nguoi_3.validation.dry_2020_10_22_24.high_risk_area_km2} km² cao + rất cao
                     </div>
                     <div className="text-[10px] text-slate-400">
-                      Phát hiện: {bundle.nguoi_3.validation.dry_2020_10_22_24.detection_rate_pct}%
+                      Điểm LSI ≥ 3: {bundle.nguoi_3.validation.dry_2020_10_22_24.detection_rate_pct}% · AUC {bundle.nguoi_3.validation.dry_2020_10_22_24.auc}
                     </div>
                   </div>
                   <div className="rounded-lg bg-rose-500/10 border border-rose-500/30 p-2">
                     <div className="text-[10px] text-rose-300">Bão Molave (26–28/10)</div>
                     <div className="font-mono font-bold text-white">
-                      {bundle.nguoi_3.validation.molave_2020_10_26_28.high_risk_area_km2} km² Cao
+                      {bundle.nguoi_3.validation.molave_2020_10_26_28.high_risk_area_km2} km² cao + rất cao
                     </div>
                     <div className="text-[10px] text-slate-400">
-                      Phát hiện: {bundle.nguoi_3.validation.molave_2020_10_26_28.detection_rate_pct}% · AUC{" "}
+                      Điểm LSI ≥ 3: {bundle.nguoi_3.validation.molave_2020_10_26_28.detection_rate_pct}% · AUC{" "}
                       {bundle.nguoi_3.validation.molave_2020_10_26_28.auc}
                     </div>
                   </div>
@@ -301,12 +305,13 @@ export const TeamTabsDrawer: React.FC<TeamTabsDrawerProps> = ({ bundle, analyze 
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[11px] font-semibold text-slate-200 flex items-center gap-1.5">
                   <Code2 className="w-3.5 h-3.5 text-cyan-400" />
-                  Tác động Buffer & OGC SQL (IE402 Ch7)
+                  Thống kê theo kịch bản
                 </span>
                 <span className="text-[10px] font-mono text-emerald-300">
                   {analyze.spatial_impact.exposed_buildings} nhà · {analyze.spatial_impact.exposed_road_km} km
                 </span>
               </div>
+              <p className="text-[10px] text-slate-400 mb-2">Thống kê dùng LSI. SQL minh họa bên dưới lọc theo độ dốc địa hình.</p>
               <pre className="text-[9.5px] font-mono text-cyan-200 bg-slate-950 p-2 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed">
                 {analyze.spatial_impact.sql}
               </pre>

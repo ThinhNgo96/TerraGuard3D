@@ -138,3 +138,30 @@ def reclassify_by_bins(values: np.ndarray, upper_bounds: list[float]) -> np.ndar
     for idx, bound in enumerate(upper_bounds, start=2):
         out[values > bound] = idx
     return out
+
+
+class OutsideGridError(ValueError):
+    """Tọa độ không thuộc ô nào trong khung DEM."""
+
+
+def grid_cell(grid: dict[str, Any], x: float, y: float, *, boundary_vertex: bool = False) -> tuple[int, int]:
+    """Ô chứa điểm trên lưới UTM hướng bắc. Gốc affine là góc trên trái của ô."""
+    west, south, east, north = grid["bounds_utm"]
+    if not (west <= x <= east and south <= y <= north):
+        raise OutsideGridError("Điểm nằm ngoài phạm vi DEM Trà Leng.")
+    if not boundary_vertex and (x == east or y == south):
+        raise OutsideGridError("Điểm nằm ngoài phạm vi DEM Trà Leng.")
+    # Chỉ đỉnh đường vừa cắt ở mép đông/nam được lấy cao độ ô sát biên.
+    tr = grid["transform"]
+    row = int((north - y) // -tr.e)
+    col = int((x - west) // tr.a)
+    return min(row, grid["height"] - 1), min(col, grid["width"] - 1)
+
+
+LSI_CUTS = (2.2, 3.0, 3.8)
+LSI_LABELS = ("Thấp", "Trung bình", "Cao", "Rất cao")
+
+
+def lsi_classes(values):
+    """Chuẩn hóa cả float32 và float64 trước khi so sánh ở các ngưỡng."""
+    return np.digitize(np.round(np.asarray(values, dtype=float), 5), LSI_CUTS)

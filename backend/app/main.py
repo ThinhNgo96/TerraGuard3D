@@ -6,6 +6,7 @@ from typing import Any, Literal
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -16,7 +17,7 @@ from rasterio.warp import reproject
 
 from app.analysis import analyze_impact, compute_lsi_3layer, render_lsi_png_wgs84, sample_custom_cross_section
 from app.data_loader import N1_OUT, N2_OUT, N3_OUT, get_tra_leng_data
-from shared.grid_contract import UTM_SRID, WGS84_SRID
+from shared.grid_contract import LSI_LABELS, OutsideGridError, UTM_SRID, WGS84_SRID, lsi_classes
 
 app = FastAPI(
     title="TerraGuard 3D — Trà Leng (IE402 GIS 3D)",
@@ -38,6 +39,11 @@ for mount_name, folder in [
 ]:
     folder.mkdir(parents=True, exist_ok=True)
     app.mount(f"/static-outputs/{mount_name}", StaticFiles(directory=str(folder)), name=mount_name)
+
+
+@app.exception_handler(OutsideGridError)
+async def outside_grid(request, exc):
+    return JSONResponse(status_code=422, content={"detail": str(exc)})
 
 
 class Weights3Input(BaseModel):
@@ -161,30 +167,23 @@ def inspect_point(
         data, period, {"slope": w_slope, "lithology": w_lithology, "rain": w_rain}
     )
 
-    from shapely.geometry import Point
-    pt_wgs = Point(lon, lat)
-    lith_name = "Không xác định"
-    lith_code = "N/A"
-    for _, row in data.lithology_wgs.iterrows():
-        if row.geometry.contains(pt_wgs):
-            lith_name = row["name_vi"]
-            lith_code = row["code"]
-            break
-
-    val_lsi = float(lsi[r, c])
-    risk_label = "Rất cao" if val_lsi >= 3.8 else ("Cao" if val_lsi >= 3.0 else ("Trung bình" if val_lsi >= 2.2 else "Thấp"))
+    # Dùng đúng mã của ô thạch học đã tham gia tính LSI.
+    rock = int(data.lithology_score[r, c])
+    unit = next(item for item in data.n2_meta["lithology_classes"] if item["score"] == rock)
+    val_lsi = round(float(lsi[r, c]), 5)
+    risk_label = LSI_LABELS[lsi_classes(val_lsi)]
     return {
         "lon": round(lon, 6),
         "lat": round(lat, 6),
         "elev_m": round(float(data.dem[r, c]), 1),
         "slope_deg": round(float(data.slope_deg[r, c]), 1),
         "slope_score": int(data.slope_score[r, c]),
-        "lithology_code": lith_code,
-        "lithology_vi": lith_name,
+        "lithology_code": unit["code"],
+        "lithology_vi": unit["name_vi"],
         "lithology_score": int(data.lithology_score[r, c]),
         "rain_mm": round(float(rain_mm[r, c]), 1),
         "rain_score": int(rain_score[r, c]),
-        "lsi": round(val_lsi, 2),
+        "lsi": val_lsi,
         "risk_label_vi": risk_label,
     }
 

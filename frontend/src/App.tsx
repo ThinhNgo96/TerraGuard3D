@@ -34,6 +34,7 @@ const DEFAULT_WEIGHTS: Weights3 = {
 };
 
 export function App() {
+  const [panel, setPanel] = useState<"layers" | "results" | null>(null);
   const [period, setPeriod] = useState<RainPeriod>("molave");
   const [weights, setWeights] = useState<Weights3>(DEFAULT_WEIGHTS);
   const [bufferMeters, setBufferMeters] = useState<number>(150);
@@ -61,18 +62,26 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    let current = true;
     if (timerRef.current) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       api
         .analyze({ period, weights, buffer_meters: bufferMeters })
-        .then((res) => setAnalyze(res))
-        .catch((err) => setErrorMsg(String(err)));
+        .then((res) => { if (current) setAnalyze(res); })
+        .catch((err) => { if (current) setErrorMsg(String(err)); });
     }, 150);
 
     return () => {
+      current = false;
       if (timerRef.current) window.clearTimeout(timerRef.current);
     };
   }, [period, weights, bufferMeters]);
+
+  useEffect(() => {
+    setInspectPoint(null);
+    setErrorMsg(null);
+    setCrossSection(null);
+  }, [period, weights]);
 
   const handleWeightChange = (key: keyof Weights3, val: number) => {
     setWeights((prev) => ({ ...prev, [key]: val }));
@@ -92,12 +101,14 @@ export function App() {
 
   const handleShowTraLengCrossSection = () => {
     if (!bundle) return;
+    setPanel(null);
     setCrossSectionTitle("Mặt cắt địa hình sườn trượt Thôn 1 – Trà Leng (28/10/2020)");
     setCrossSection(bundle.nguoi_1.cross_section_rows);
   };
 
   const handleMapClick = useCallback(
     async (lon: number, lat: number) => {
+      setErrorMsg(null);
       if (crossPickMode) {
         if (!crossStart) {
           setCrossStart([lon, lat]);
@@ -126,8 +137,9 @@ export function App() {
       try {
         const pt = await api.inspectPoint(lon, lat, period, weights);
         setInspectPoint(pt);
-      } catch {
-        // outside bounds
+      } catch (err) {
+        setInspectPoint(null);
+        setErrorMsg(String(err));
       }
     },
     [crossPickMode, crossStart, period, weights]
@@ -136,6 +148,18 @@ export function App() {
   return (
     <div className="w-screen h-screen flex flex-col bg-[#0B0F19] text-slate-100 overflow-hidden">
       <TopBar period={period} onPeriodChange={setPeriod} analyze={analyze} fps={fps} />
+
+      <nav className="lg:hidden flex items-center justify-between gap-2 p-2 bg-slate-900 text-xs">
+        <button className="text-cyan-300 px-2" aria-expanded={panel === "layers"}
+          onClick={() => setPanel(panel === "layers" ? null : "layers")}>
+          {panel === "layers" ? "Đóng lớp" : "Lớp & trọng số"}
+        </button>
+        <span className="text-slate-300">Trà Leng · Mô phỏng</span>
+        <button className="text-cyan-300 px-2" aria-expanded={panel === "results"}
+          onClick={() => setPanel(panel === "results" ? null : "results")}>
+          {panel === "results" ? "Đóng kết quả" : "Kết quả"}
+        </button>
+      </nav>
 
       {errorMsg && (
         <div className="bg-rose-950/90 border-b border-rose-500/40 px-4 py-1.5 text-xs text-rose-200 flex justify-between">
@@ -147,25 +171,28 @@ export function App() {
       )}
 
       <div className="flex-1 min-h-0 flex relative">
-        <ControlDrawer
-          weights={weights}
-          onWeightChange={handleWeightChange}
-          ahpCr={analyze?.ahp_cr ?? 0}
-          ahpCrValid={analyze?.ahp_cr_valid ?? true}
-          bufferMeters={bufferMeters}
-          onBufferMetersChange={setBufferMeters}
-          exaggeration={exaggeration}
-          onExaggerationChange={setExaggeration}
-          layers={layers}
-          onToggleLayer={handleToggleLayer}
-          onTerrainModelChange={handleTerrainModelChange}
-          onShowTraLengCrossSection={handleShowTraLengCrossSection}
-          crossSectionPickMode={crossPickMode}
-          onToggleCrossSectionPickMode={() => {
-            setCrossStart(null);
-            setCrossPickMode((v) => !v);
-          }}
-        />
+        <div className={`lg:contents absolute inset-y-0 left-0 z-40 ${panel === "layers" ? "block" : "hidden"}`}>
+          <ControlDrawer
+            weights={weights}
+            onWeightChange={handleWeightChange}
+            ahpCr={analyze?.ahp_cr ?? 0}
+            ahpCrValid={analyze?.ahp_cr_valid ?? true}
+            bufferMeters={bufferMeters}
+            onBufferMetersChange={setBufferMeters}
+            exaggeration={exaggeration}
+            onExaggerationChange={setExaggeration}
+            layers={layers}
+            onToggleLayer={handleToggleLayer}
+            onTerrainModelChange={handleTerrainModelChange}
+            onShowTraLengCrossSection={handleShowTraLengCrossSection}
+            crossSectionPickMode={crossPickMode}
+            onToggleCrossSectionPickMode={() => {
+              setPanel(null);
+              setCrossStart(null);
+              setCrossPickMode((v) => !v);
+            }}
+          />
+        </div>
 
         <main className="flex-1 min-w-0 h-full relative">
           <CesiumViewer
@@ -185,7 +212,9 @@ export function App() {
           )}
         </main>
 
-        <TeamTabsDrawer bundle={bundle} analyze={analyze} />
+        <div className={`lg:contents absolute inset-y-0 right-0 z-40 ${panel === "results" ? "block" : "hidden"}`}>
+          <TeamTabsDrawer bundle={bundle} analyze={analyze} />
+        </div>
 
         <PointInspectModal
           point={inspectPoint}

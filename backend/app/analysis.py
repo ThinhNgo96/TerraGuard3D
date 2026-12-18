@@ -19,7 +19,7 @@ from pyproj import Transformer
 from shapely.ops import unary_union
 
 from app.data_loader import N1_OUT, TraLengData
-from shared.grid_contract import UTM_SRID, WGS84_SRID
+from shared.grid_contract import UTM_SRID, WGS84_SRID, lsi_classes
 
 
 def compute_ahp_cr_3(weights: dict[str, float]) -> float:
@@ -79,7 +79,7 @@ def render_lsi_png_wgs84(lsi: np.ndarray, data: TraLengData) -> str:
         src_crs=data.grid["crs"],
         dst_transform=from_bounds(min_lon, min_lat, max_lon, max_lat, out_w, out_h),
         dst_crs=f"EPSG:{WGS84_SRID}",
-        resampling=Resampling.bilinear,
+        resampling=Resampling.nearest,
         src_nodata=0.0,
         dst_nodata=1.0,
     )
@@ -93,10 +93,8 @@ def render_lsi_png_wgs84(lsi: np.ndarray, data: TraLengData) -> str:
     c3 = np.array([239, 68, 68], dtype=np.float32)    # Very high >= 3.8
 
     rgb = np.zeros((out_h, out_w, 3), dtype=np.float32)
-    m1 = dst < 2.2
-    m2 = (dst >= 2.2) & (dst < 3.0)
-    m3 = (dst >= 3.0) & (dst < 3.8)
-    m4 = dst >= 3.8
+    tiers = lsi_classes(dst)
+    m1, m2, m3, m4 = (tiers == i for i in range(4))
 
     f1 = np.clip((dst - 1.0) / 1.2, 0.0, 1.0)[..., None]
     f2 = np.clip((dst - 2.2) / 0.8, 0.0, 1.0)[..., None]
@@ -108,7 +106,7 @@ def render_lsi_png_wgs84(lsi: np.ndarray, data: TraLengData) -> str:
     rgb[m3] = (c2 * (1.0 - f3) + c3 * f3)[m3]
     rgb[m4] = (c3 * (0.9 + 0.1 * f4))[m4]
 
-    alpha = np.where(dst < 2.2, 75, np.clip(115 + 115 * t_norm, 115, 225))
+    alpha = np.where(m1, 75, np.clip(115 + 115 * t_norm, 115, 225))
     rgba[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
     rgba[..., 3] = alpha.astype(np.uint8)
 
@@ -118,10 +116,7 @@ def render_lsi_png_wgs84(lsi: np.ndarray, data: TraLengData) -> str:
 
 
 def analyze_impact(data: TraLengData, lsi: np.ndarray, period: str, buffer_meters: float, mean_rain_mm: float) -> dict[str, Any]:
-    classes = np.zeros(lsi.shape, dtype=np.uint8)
-    classes[(lsi >= 2.2) & (lsi < 3.0)] = 1
-    classes[(lsi >= 3.0) & (lsi < 3.8)] = 2
-    classes[lsi >= 3.8] = 3
+    classes = lsi_classes(lsi)
 
     defs = [
         ("Thấp", "LSI < 2.2", "#10b981"),
@@ -146,7 +141,7 @@ def analyze_impact(data: TraLengData, lsi: np.ndarray, period: str, buffer_meter
     # Planar EPSG:32648 Buffer + Overlay impact via DuckDB/GeoPandas on Người 1's GPKG outputs
     t0 = time.perf_counter()
     water_buf = unary_union([g.buffer(buffer_meters) for g in data.waterways.geometry]) if len(data.waterways) else None
-    road_buf = unary_union([g.buffer(buffer_meters * 0.6) for g in data.roads.geometry[:200]]) if len(data.roads) else None
+    road_buf = unary_union([g.buffer(buffer_meters * 0.6) for g in data.roads.geometry]) if len(data.roads) else None
     combined_buf = unary_union([g for g in (water_buf, road_buf) if g is not None])
 
     building_risks = []
@@ -156,9 +151,9 @@ def analyze_impact(data: TraLengData, lsi: np.ndarray, period: str, buffer_meter
     for _, b in data.buildings.iterrows():
         cx, cy = b.geometry.centroid.x, b.geometry.centroid.y
         r, c = data.sample_utm_rc(cx, cy)
-        val = float(lsi[r, c])
+        val = round(float(lsi[r, c]), 5)
         in_buf = bool(combined_buf is not None and combined_buf.intersects(b.geometry))
-        tier = 3 if val >= 3.8 else (2 if val >= 3.0 else (1 if val >= 2.2 else 0))
+        tier = int(classes[r, c])
         if in_buf and val >= 2.8:
             exposed_buildings += 1
             exposed_vol_m3 += float(b.geometry.area) * float(b["height_m"])
@@ -169,7 +164,7 @@ def analyze_impact(data: TraLengData, lsi: np.ndarray, period: str, buffer_meter
         for _, rd_row in data.roads.iterrows():
             cx, cy = rd_row.geometry.centroid.x, rd_row.geometry.centroid.y
             r, c = data.sample_utm_rc(cx, cy)
-            if float(lsi[r, c]) >= 3.0:
+            if classes[r, c] >= 2:
                 exposed_road_km += float(rd_row.geometry.length) / 1000.0
 
     buffer_geojson: dict[str, Any] = {"type": "FeatureCollection", "features": []}
@@ -186,16 +181,16 @@ def analyze_impact(data: TraLengData, lsi: np.ndarray, period: str, buffer_meter
     if period == "molave" or mean_rain_mm >= 200.0:
         alert = {
             "level": 4,
-            "label_vi": "Cấp 4 – Khẩn cấp (Bão Molave)",
+            "label_vi": "Cấp 4 – Bão Molave (mô phỏng)",
             "color": "#ef4444",
-            "advice_vi": "Lượng mưa 3 ngày > 250 mm bão hòa sườn dốc Trà Leng. Khuyến nghị sơ tán dân khỏi các vùng LSI ≥ 3.0 và vùng đệm Sông Leng.",
+            "advice_vi": "Kịch bản tháng 10/2020. Đây là kết quả phân tích hồi cứu, không dùng để cảnh báo trực tiếp.",
         }
     elif mean_rain_mm >= 100.0:
         alert = {
             "level": 3,
-            "label_vi": "Cấp 3 – Nguy hiểm cao",
+            "label_vi": "Cấp 3 – Mưa mẫu (mô phỏng)",
             "color": "#f97316",
-            "advice_vi": "Mưa lớn kết hợp đá phong hóa mạnh, theo dõi chặt tuyến ĐH3 và Thôn 1 Trà Leng.",
+            "advice_vi": "Raster mưa mẫu dùng để kiểm tra cách chồng ba lớp dữ liệu.",
         }
     elif mean_rain_mm >= 40.0:
         alert = {
@@ -207,9 +202,9 @@ def analyze_impact(data: TraLengData, lsi: np.ndarray, period: str, buffer_meter
     else:
         alert = {
             "level": 1,
-            "label_vi": "Cấp 1 – An toàn / Ít mưa",
+            "label_vi": "Cấp 1 – Ít mưa (mô phỏng)",
             "color": "#10b981",
-            "advice_vi": "Kỳ ít mưa (< 25 mm / 3 ngày). Duy trì giám sát nền địa chất đới đứt gãy.",
+            "advice_vi": "Kỳ đối chiếu 22–24/10/2020. Một số sườn dốc vẫn có điểm LSI cao.",
         }
 
     ogc_sql = f"""-- IE402 Ch7 & Ch8: OGC ST_DWithin + ST_Intersects + ST_Volume trên EPSG:32648
@@ -222,7 +217,7 @@ WHERE (EXISTS (SELECT 1 FROM waterways w WHERE ST_DWithin(b.geom_2d, w.geom, {bu
 
     return {
         "class_stats": class_stats,
-        "high_risk_area_km2": round(class_stats[2]["area_km2"] + class_stats[3]["area_km2"], 3),
+        "high_risk_area_km2": round(int((classes >= 2).sum()) * data.pixel_area_km2, 3),
         "building_risks": building_risks,
         "buffer_geojson": buffer_geojson,
         "spatial_impact": {

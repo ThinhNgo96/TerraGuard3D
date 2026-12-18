@@ -17,17 +17,5 @@
     "3: 75 – 150 mm (Mưa to)",
     "4: 150 – 250 mm (Mưa rất to)",
     "5: > 250 mm (Mưa cực đoan bão Molave)"
-  ],
-  "molave_landslides": [
-    {"name": "Sạt lở núi Thôn 1 – Trà Leng (28/10/2020)", "lon": 108.0485, "lat": 15.2062, "date": "2020-10-28", "severity": "Đặc biệt nghiêm trọng", "source": "Ban Chỉ đạo TW PCTT"},
-    {"name": "Sạt lở tuyến ĐH3 Trà Dơn – Trà Leng", "lon": 108.0612, "lat": 15.1935, "date": "2020-10-28", "severity": "Cao", "source": "UBND Huyện Nam Trà My"},
-    {"name": "Trượt đất sườn Tây Bắc Trà Leng", "lon": 108.0315, "lat": 15.2312, "date": "2020-10-28", "severity": "Cao", "source": "Viện Địa chất"},
-    {"name": "Sạt lở suối Nước Chè – thượng lưu Sông Leng", "lon": 108.0218, "lat": 15.2145, "date": "2020-10-28", "severity": "Cao", "source": "Ban PCTT Quảng Nam"},
-    {"name": "Trượt lở sườn đồi Nóc Ông Lục – Trà Leng", "lon": 108.0425, "lat": 15.1982, "date": "2020-10-28", "severity": "Rất nghiêm trọng", "source": "UBND Xã Trà Leng"},
-    {"name": "Trượt lở khu vực Trà Don – Tắc Pỏ", "lon": 108.0748, "lat": 15.1682, "date": "2020-10-28", "severity": "Cao", "source": "Báo Quảng Nam"},
-    {"name": "Trượt đất đồi cao xã Trà Dơn", "lon": 108.0655, "lat": 15.2248, "date": "2020-10-28", "severity": "Cao", "source": "VNDMA"},
-    {"name": "Sạt lở Quốc lộ 40B – Trà Mai", "lon": 108.0865, "lat": 15.1745, "date": "2020-10-28", "severity": "Cao", "source": "Sở GTVT Quảng Nam"},
-    {"name": "Sạt lở ven sông Tranh – đoạn Trà Mai", "lon": 108.0942, "lat": 15.1825, "date": "2020-10-29", "severity": "Rất nghiêm trọng", "source": "Viện KHTĐ & ĐC"},
-    {"name": "Sạt lở taluy sườn Đông Trà Leng", "lon": 108.0575, "lat": 15.2095, "date": "2020-10-28", "severity": "Cao", "source": "Ban PCTT Quảng Nam"}
   ]
 }

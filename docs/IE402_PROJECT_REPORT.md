@@ -1,59 +1,95 @@
-# Báo cáo Đồ án Môn học IE402 — Hệ thống Thông tin Địa lý 3 chiều
+# Ứng dụng GIS 3D trong đánh giá nguy cơ sạt lở đất và cảnh báo thiên tai tại Trà Leng
 
-**Tên đề tài:** Ứng dụng GIS 3D trong đánh giá nguy cơ sạt lở đất và cảnh báo thiên tai (Khu vực Trà Leng – Huyện Nam Trà My, Tỉnh Quảng Nam)  
-**Mô hình & Kỹ thuật GIS 3D:** Mô hình DEM/TIN 2.5D, B-Rep/UDM LOD1 (`PolyhedralSurfaceZ`), Chồng lớp Raster đa tiêu chí (`Map Algebra` – AHP), Vùng đệm (`Buffer` trên `EPSG:32648`), WebGIS 3D (`CesiumJS`) & QGIS 3D.
+**IE402 – Hệ thống Thông tin Địa lý 3 chiều** · Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM
 
----
+## 1. Khu vực và câu hỏi nghiên cứu
 
-## 1. Phân công 3 Thành viên & Hợp đồng Hệ lưới Chuẩn
+Nhóm chọn khu vực Trà Leng, Nam Trà My, Quảng Nam theo địa danh tại thời điểm bão Molave tháng 10/2020. Khi xem bản đồ trong đợt bão, nhóm thấy vùng nguy cơ cao phủ gần hết khung nghiên cứu. Vì vậy, ngoài việc đếm số vết sạt lở nằm trong vùng này, nhóm tính cả diện tích phải khoanh để bao phủ các vết đó.
 
-Toàn bộ dữ liệu của 3 thành viên được đồng bộ chặt chẽ trên **cùng một hệ lưới chuẩn `EPSG:32648` (UTM Zone 48N), kích thước ô `30m × 30m`, ma trận `382 × 375` pixel** (diện tích `128.93 km²`, bao phủ xã Trà Leng và hành lang lân cận Nam Trà My):
+Khung DEM có 382 cột và 375 hàng, mỗi ô rộng 30 × 30 m. Tổng diện tích phẳng là **128,925 km²** theo hệ tọa độ WGS 84 / UTM 48N (EPSG:32648). Các số liệu dưới đây tính theo khung chữ nhật của DEM, không đại diện cho toàn bộ huyện.
 
-| Thành viên | Nhiệm vụ chính | Sản phẩm bàn giao |
+| Thành viên | Công việc | Sản phẩm dùng chung |
 |---|---|---|
-| **Người 1 – Địa hình 3D** | Tải Copernicus GLO-30 DEM, tính độ dốc & raster điểm (`1–5`), dựng lưới `TIN` Delaunay & hạ tầng 3D, vẽ mặt cắt Thôn 1 Trà Leng, đóng gói dự án QGIS 3D | `dem_tra_leng_utm48n.tif`, `slope_deg_utm48n.tif`, `slope_score_utm48n.tif`, `tin_tra_leng.gpkg`, `buildings_3d_lod1.gpkg`, `roads_3d.gpkg`, `waterways.gpkg`, `tra_leng_cross_section.png`, `tra_leng_3d_qgis.qgs` |
-| **Người 2 – Địa chất & Mô hình** | Xây dựng lớp Thạch học (`Lithology`), chấm điểm nhóm đá (`1–5`), tạo raster mưa mẫu để chạy thử ngay, thiết lập mô hình chồng 3 lớp AHP (`CR < 0.10`) và mô hình QGIS `.model3` | `lithology_tra_leng.gpkg`, `lithology_score_utm48n.tif`, `mock_rain_score_utm48n.tif`, `lsi_mock_test_utm48n.tif`, `bang_diem_va_trong_so.md`, `landslide_mcda_3layers.model3`, `mo_hinh_mcda_qgis.qgs` |
-| **Người 3 – Mưa & Vết sạt lở** | Tính tổng mưa 3 ngày thực tế cho Bão Molave (`26–28/10/2020`) và Kỳ ít mưa (`22–24/10/2020`), chấm điểm theo **cùng bộ ngưỡng**, vẽ biểu đồ mưa tháng 10/2020, lọc 10 vết sạt lở Bão Molave và kiểm chứng kết quả | `rain_score_2020_10_26_28_molave_utm48n.tif`, `rain_score_2020_10_22_24_it_mua_utm48n.tif`, `bieu_do_mua_thang10_2020.png`, `vet_sat_lo_molave_2020.gpkg`, `kiem_chung_molave_vs_it_mua.json`, `mua_va_sat_lo_qgis.qgs` |
+| [Người 1](../nguoi_1_dia_hinh_3d/README.md) | Xử lý địa hình, dựng TIN, gán cao độ cho công trình và đường, vẽ mặt cắt | DEM, điểm độ dốc, hạ tầng, dự án QGIS |
+| [Người 2](../nguoi_2_dia_chat_mo_hinh/README.md) | Mô phỏng thạch học, lập bảng điểm và chồng lớp | Raster điểm đá, mô hình QGIS, ba bản đồ LSI |
+| [Người 3](../nguoi_3_mua_sat_lo/BAO_CAO.md) | Tổng hợp mưa, xử lý kiểm kê sạt lở, kiểm chứng theo điểm và diện tích | Mưa hai kỳ, 115 đa giác và điểm đại diện, kết quả ROC-AUC |
 
----
+## 2. Quy trình phân tích không gian
 
-## 2. Quy trình Phân tích Không gian 6 Bước (IE402 – Chương 8)
+### Bước 1. Chọn hai kỳ để so sánh
 
-### Bước 1: Xác định vấn đề
-Đánh giá mức độ nhạy cảm sạt lở đất khu vực Trà Leng theo 4 cấp (`Thấp`, `Trung bình`, `Cao`, `Rất cao`), so sánh sự dịch chuyển vùng nguy cơ giữa **kỳ ít mưa (`22–24/10/2020`)** và **bão Molave (`26–28/10/2020`)**, đồng thời thống kê công trình 3D (`B-Rep LOD1`) và tuyến đường (`LineStringZ`) nằm trong vùng đệm an toàn `150m` quanh sông suối/đường đèo.
+Nhóm dùng cùng địa hình, thạch học và trọng số cho hai khoảng ba ngày. Kỳ 22–24/10 có ít mưa. Kỳ 26–28/10 bao gồm ngày xảy ra sạt lở ở Trà Leng. Nhóm cũng chạy một raster mưa mẫu do người 2 tạo để thử mô hình. Kịch bản mẫu không gắn với một đợt mưa quan trắc.
 
-### Bước 2: Chuẩn bị dữ liệu (100% dữ liệu thực tế lưu cục bộ theo từng thành viên)
-- **Địa hình (Người 1):** Cao độ DEM `162.3 – 1,712.0 m` (TB `715.0 m`); độ dốc `0° – 61.5°` (TB `23.9°`); lưới **TIN Delaunay** gồm `1,791` đỉnh và `3,471` tam giác; `1,200` công trình 3D, `78` đoạn đường 3D và `102` đoạn sông suối.
-- **Địa chất (Người 2):** Phân vùng 4 thành tạo đá tại Trà Leng: `Q_al` (điểm `2`), `PR_kd` Đá phiến Khâm Đức (điểm `3`), `PZ_bg` Granitoid Bến Giằng–Quế Sơn phong hóa sâu (điểm `4`), `FZ_tm` Đới dập vỡ Trà My–Trà Leng (điểm `5`); hàm lượng sét tham chiếu SoilGrids `38.1%`.
-- **Lượng mưa & Vết sạt lở (Người 3):** Chuỗi mưa thực tế ERA5 tháng 10/2020 tại Trà Leng cho tổng lượng mưa trung bình **Bão Molave (`26–28/10/2020`) = `277.6 mm`** (tâm điểm `289.0 mm`, riêng ngày 28/10 đạt `271.0 mm`) và **Kỳ ít mưa (`22–24/10/2020`) = `0.6 mm`**. Bộ ngưỡng chấm điểm dùng chung cho cả 2 kỳ: `≤ 25 mm → 1`, `25–75 mm → 2`, `75–150 mm → 3`, `150–250 mm → 4`, `> 250 mm → 5`.
+### Bước 2. Chuẩn bị và kiểm tra dữ liệu
 
-### Bước 3: Chọn phương pháp & Trọng số AHP
-Áp dụng **Chồng lớp Raster (`Map Algebra`)** 3 lớp nhân tố với trọng số AHP:
-$$LSI = 0.40 \times \text{Điểm Độ dốc} + 0.30 \times \text{Điểm Địa chất} + 0.30 \times \text{Điểm Mưa}$$
-Chỉ số nhất quán Saaty **`CR = 0.000`** (`< 0.10`, đạt độ nhất quán tuyệt đối). Phân cấp nguy cơ: `Thấp (< 2.2)`, `Trung bình (2.2–3.0)`, `Cao (3.0–3.8)`, `Rất cao (≥ 3.8)`.
+**Địa hình.** DEM Copernicus GLO-30 có cao độ từ 162,3 đến 1.712 m, trung bình 715 m. Độ dốc trung bình là 23,9°, lớn nhất 61,5°. Nhóm dựng TIN Delaunay từ 1.791 đỉnh, tạo 3.471 tam giác. Mỗi vị trí có một cao độ nên DEM và TIN biểu diễn địa hình 2,5D. Công trình được dựng thành khối LOD1 từ mặt bằng và chiều cao.
 
-### Bước 4 & 5: Thực hiện phân tích, So sánh 2 Kỳ mưa & Kiểm chứng ROC-AUC
+Trong dữ liệu Overture của nhóm có 1.200 công trình, 78 đối tượng đường và 102 đối tượng thủy văn. Một số tuyến đi ra rồi quay lại khung DEM. Sau khi cắt theo khung và tách các phần rời nhau, nhóm thu được **79 đoạn đường và 106 đoạn thủy văn**. Tại mỗi vị trí, nhóm lấy giá trị của ô chứa điểm. Tuyến mặt cắt A–B dài 2.315,7 m, gồm 80 mẫu, cao độ từ 706,4 đến 923,0 m.
 
-| Chỉ tiêu đánh giá | Kỳ ít mưa (`22–24/10/2020`) | Chạy thử Mẫu (Người 2) | Bão Molave (`26–28/10/2020`) |
-|---|---|---|---|
-| **Lượng mưa 3 ngày TB** | `0.6 mm` | `162.1 mm` (mẫu) | `277.6 mm` |
-| **Chỉ số LSI trung bình** | `2.587` | `3.368` | `3.785` |
-| **Vùng Thấp (`LSI < 2.2`)** | `33.921 km²` (`26.31%`) | `3.523 km²` (`2.73%`) | `0.000 km²` (`0.00%`) |
-| **Vùng Trung bình (`2.2–3.0`)** | `53.945 km²` (`41.84%`) | `33.064 km²` (`25.65%`) | `13.705 km²` (`10.63%`) |
-| **Vùng Cao (`3.0–3.8`)** | `37.148 km²` (`28.81%`) | `54.805 km²` (`42.51%`) | `52.395 km²` (`40.64%`) |
-| **Vùng Rất cao (`LSI ≥ 3.8`)** | `3.911 km²` (`3.03%`) | `37.533 km²` (`29.11%`) | `62.825 km²` (`48.73%`) |
-| **Tổng vùng Cao + Rất cao** | `41.059 km²` | `92.338 km²` | **`115.220 km²`** (tăng `2.81×`) |
-| **Công trình trong vùng đệm `150m` (`LSI ≥ 2.8`)** | `4` / `1,200` | `289` / `1,200` | **`690` / `1,200`** |
-| **Đường giao thông xung yếu (`LSI ≥ 3.0`)** | `7.54 km` | `24.44 km` | **`39.86 km`** |
-| **Tỷ lệ phát hiện 10 vết sạt lở Molave** | `70.0%` | — | **`100.0%`** (`AUC = 0.960`) |
-| **Cấp cảnh báo thiên tai** | Cấp 1 – An toàn | Cấp 3 – Nguy hiểm | **Cấp 4 – Khẩn cấp** |
+![Mặt cắt địa hình và độ dốc A–B](../nguoi_1_dia_hinh_3d/outputs/tra_leng_cross_section.png)
 
-### Bước 6: Trình bày kết quả
-- **Mặt cắt Trà Leng (Người 1):** Tuyến cắt dài `2,300+ m` qua vết sạt lở Thôn 1 Trà Leng (`28/10/2020`, cao độ `726 m`, độ dốc địa phương `27.0°`) cho thấy sự chuyển tiếp đột ngột từ sườn dốc cao xuống thung lũng hẹp nơi dòng chảy tập trung.
-- **Trực quan hóa 3D (`CesiumJS` & `QGIS 3D`):** Cho phép chuyển đổi tức thời giữa **Bão Molave**, **Kỳ ít mưa** và **Raster mẫu**, bật/tắt `DEM 2.5D` / `TIN 2.5D` / `DEM + TIN`, điều chỉnh trọng số AHP trực tiếp và truy vấn thông số từng điểm trên mô hình 3D.
+*Hình 1. Cao độ và độ dốc trên cùng tuyến qua khu vực Thôn 1.*
 
----
+**Thạch học.** Nhóm chưa có ranh giới địa chất khảo sát đủ chi tiết. [Mã của người 2](../nguoi_2_dia_chat_mo_hinh/run.py) làm trơn DEM, lấy các phân vị 22 và 78 của cao độ, sau đó xét thêm ngưỡng dốc 27°. Bốn mã Q_al, PR_kd, PZ_bg và FZ_tm nhận lần lượt 2, 3, 4 và 5 điểm. Đây là các lớp mô phỏng. Độ sét 38,1% trong tệp tham chiếu không tham gia công thức LSI. Việc dùng độ dốc để tạo lớp đá có thể làm tăng ảnh hưởng của địa hình trong mô hình.
+
+**Mưa và kiểm kê.** Chín vị trí truy vấn Open-Meteo trả về sáu ô nguồn khác nhau. Nhóm nội suy IDW và hiệu chỉnh theo cao độ như mô tả trong [báo cáo mưa](../nguoi_3_mua_sat_lo/BAO_CAO.md). Tổng mưa 26–28/10 ở giữa khung là 289,0 mm, trung bình trên raster là 277,6 mm. Độ phân giải ô hiển thị 30 m không thể hiện mật độ đo mưa.
+
+Trong [phụ lục S1 của Das và cộng sự](https://doi.org/10.1371/journal.pone.0308494.s002), có 121 bản ghi trong khung. Nhóm giữ 115 đa giác có mã Landslide bằng 1, sửa 6 hình học chưa hợp lệ, lấy một điểm bên trong mỗi đa giác và gán cao độ từ DEM. Các điểm chỉ xác định đến tháng 10/2020.
+
+### Bước 3. Chấm điểm và chồng lớp
+
+Độ dốc và lượng mưa bắt đầu ở mức 1. Mỗi lần vượt một mốc, điểm tăng thêm một bậc. Các mốc độ dốc là 10°, 20°, 30°, 40°. Các mốc mưa là 25, 75, 150, 250 mm trong ba ngày. Nhóm dùng bộ trọng số mặc định trong [bảng AHP](../nguoi_2_dia_chat_mo_hinh/inputs/ahp_weights.csv).
+
+**LSI = 0,40 × điểm độ dốc + 0,30 × điểm thạch học + 0,30 × điểm mưa.**
+
+Ma trận so sánh được dựng từ tỷ số giữa các trọng số nên CR bằng 0. Kết quả này phản ánh cách dựng ma trận. Để xem mô hình có phân biệt được các vị trí sạt lở hay không, nhóm kiểm chứng riêng ở bước 5.
+
+### Bước 4. So sánh bản đồ và thống kê hạ tầng
+
+![So sánh phân vùng hai kỳ mưa](../nguoi_2_dia_chat_mo_hinh/outputs/lsi_so_sanh_2_ky_map.png)
+
+*Hình 2. Hai bản đồ dùng chung ngưỡng LSI. Diện tích được tính bằng số ô nhân với 0,0009 km².*
+
+| Chỉ tiêu | Ít mưa | Mưa mẫu | Molave |
+|---|---:|---:|---:|
+| Mưa ba ngày trung bình (mm) | 0,6 | 162,1 | 277,6 |
+| LSI trung bình | 2,587 | 3,368 | 3,785 |
+| Thấp, LSI < 2,2 (km²) | 33,921 | 3,523 | 0,000 |
+| Trung bình, 2,2 ≤ LSI < 3 (km²) | 53,945 | 33,064 | 13,705 |
+| Cao, 3 ≤ LSI < 3,8 (km²) | 37,148 | 54,805 | 52,395 |
+| Rất cao, LSI ≥ 3,8 (km²) | 3,911 | 37,533 | 62,825 |
+| **Cao và rất cao (km²)** | **41,059** | **92,337** | **115,220** |
+| Công trình đạt tiêu chí trong 1.200 công trình | 9 | 289 | 709 |
+| Chiều dài các đoạn đường có LSI tại trọng tâm ≥ 3 (km) | 8,16 | 25,46 | 28,06 |
+| Cấp mô phỏng trên WebGIS | 1 | 3 | 4 |
+
+Nhóm cộng diện tích trước khi làm tròn nên tổng có thể lệch 0,001 km² so với phép cộng các dòng đã làm tròn. Mưa mẫu được quy đổi theo quy ước 45 mm cho mỗi điểm mưa.
+
+Một công trình được tính khi mặt bằng giao vùng đệm và LSI tại trọng tâm từ 2,8 trở lên. Khi thanh điều chỉnh ở 150 m, vùng đệm sông suối là 150 m và vùng đệm đường là 90 m. Với đường, nhóm tính cả chiều dài mỗi đoạn đủ điều kiện tại trọng tâm. Đây là ước lượng theo đoạn, chưa đo phần đường giao từng ô nguy cơ.
+
+### Bước 5. Đối chiếu với vết sạt lở
+
+![Các điểm, đa giác và kết quả kiểm chứng](../nguoi_3_mua_sat_lo/outputs/kiem_chung_molave_vs_it_mua.png)
+
+*Hình 3. Cùng một tập vết Molave được đối chiếu với hai kịch bản mưa.*
+
+| Chỉ tiêu | 22–24/10 | 26–28/10 |
+|---|---:|---:|
+| Diện tích khung có LSI ≥ 3 | 31,85% | 89,37% |
+| Điểm đại diện có LSI ≥ 3 | 46/115 (40,00%) | 109/115 (94,78%) |
+| Diện tích vết nằm trong vùng LSI ≥ 3 | 46,61% | 96,84% |
+| ROC-AUC | 0,5628 | 0,5630 |
+
+Nhóm so sánh 115 điểm đại diện với 142.740 ô nền nằm ngoài các bản ghi kiểm kê. Các cặp bằng điểm được tính 0,5. Ô nền vẫn có thể chứa vết chưa được ghi nhận. Khi tính theo diện tích, nhóm lấy phần giao của từng ô với hợp các đa giác để tránh đếm trùng.
+
+Trong kỳ Molave, 142.366 trên 143.250 ô nhận 5 điểm mưa. So với kỳ ít mưa, LSI của các ô này cùng tăng 1,2 điểm. Nhiều ô vượt ngưỡng 3 nhưng thứ tự xếp hạng giữa các ô thay đổi rất ít. Vì vậy, dù 109 điểm nằm trong vùng cao hoặc rất cao, AUC chỉ tăng 0,0002 và **chưa đạt mục tiêu 0,70**. Tỷ lệ 94,78% không phải độ chính xác dự báo.
+
+### Bước 6. Trình bày và kiểm tra trên WebGIS
+
+Có thể thử vết 3632 tại 108,017526°Đ, 15,257324°B. LSI tăng từ 2,7 lên 3,9 khi chuyển từ kỳ ít mưa sang Molave. Vết 5310 trong kỳ ít mưa đạt đúng 3,8 nên thuộc cấp rất cao. Nhóm đối chiếu 230 lượt tra cứu trên hai kỳ với [bảng từng vết](../nguoi_3_mua_sat_lo/outputs/doi_chieu_tung_vet.csv) và các raster. Cả 230 lượt khớp về cao độ, độ dốc, LSI và cấp nguy cơ.
+
+WebGIS đọc GeoTIFF và GeoPackage qua FastAPI. Phần [PostGIS](IE402_DATABASE_DESIGN.md) minh họa truy vấn không gian độc lập. Với vùng đệm mặc định và điều kiện giao tam giác dốc từ 20°, truy vấn SQL đầu tiên trả 150 công trình. Tiêu chí này khác với ngưỡng LSI của bảng ở bước 4.
 
 ## 3. Kết luận
 
-Việc chia tách cấu trúc đồ án thành 3 thư mục độc lập (`nguoi_1_dia_hinh_3d/`, `nguoi_2_dia_chat_mo_hinh/`, `nguoi_3_mua_sat_lo/`) gắn kết bằng hợp đồng lưới chuẩn `EPSG:32648` (30m) giúp từng thành viên dễ dàng tự kiểm tra, chỉnh sửa tham số/dữ liệu đầu vào và xuất bản đồng bộ ra cả **QGIS 3D** lẫn **WebGIS 3D CesiumJS**, đáp ứng đầy đủ các chuẩn đầu ra của môn học **IE402**.
+Trong khung nghiên cứu, diện tích từ cấp cao trở lên tăng khoảng 2,81 lần giữa hai kỳ. Kết quả giúp quan sát tác động của lượng mưa trong mô hình nhưng còn khoanh vùng quá rộng. Mưa tích lũy đến hết 28/10 có thể bao gồm cả thời gian sau sự kiện. Nhóm sử dụng bản đồ để phân tích hồi cứu. Để đánh giá khả năng cảnh báo sớm cần bổ sung bản đồ địa chất khảo sát, dữ liệu mưa trước thời điểm trượt và một tập sự kiện độc lập.

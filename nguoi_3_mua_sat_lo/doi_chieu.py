@@ -6,8 +6,7 @@ import shapely
 from rasterio.features import rasterize
 from rasterio.transform import rowcol
 
-LEVELS = ["Thấp", "Trung bình", "Cao", "Rất cao"]
-CUTS = [2.2, 3.0, 3.8]
+from shared.grid_contract import LSI_LABELS as LEVELS, lsi_classes
 
 
 def get_slides(path, grid, dem, slope):
@@ -76,7 +75,7 @@ def evaluate(lsi, indices, background, overlap, pixel_area):
     point_scores = values[indices]
     auc, curve = roc(point_scores, values[background])
     high = values >= 3
-    classes = np.digitize(values, CUTS)
+    classes = lsi_classes(values)
     table = []
     for number, name in enumerate(LEVELS):
         cells = classes == number
@@ -84,7 +83,7 @@ def evaluate(lsi, indices, background, overlap, pixel_area):
             'cap': name, 'so_o': int(cells.sum()), 'dien_tich_km2': cells.sum()*pixel_area/1e6,
             'ty_le_khung_pct': cells.mean()*100, 'dien_tich_vet_m2': overlap[cells].sum(),
             'ty_le_vet_pct': 100*overlap[cells].sum()/overlap.sum(),
-            'so_diem': int(np.sum(np.digitize(point_scores, CUTS) == number))
+            'so_diem': int(np.sum(lsi_classes(point_scores) == number))
         })
     summary = {
         'auc': auc, 'roc_curve': curve, 'mean_lsi_at_slides': round(float(point_scores.mean()), 3),

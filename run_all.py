@@ -8,6 +8,7 @@ Master Pipeline Runner — Chạy tuần tự 3 phần việc của nhóm (Trà 
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -20,6 +21,9 @@ from nguoi_3_mua_sat_lo.run import main as run_nguoi_3, run_validation_if_ready 
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--require-auc", action="store_true", help="Trả mã lỗi nếu AUC Molave dưới 0,70")
+    args = parser.parse_args()
     print("=== BƯỚC 1/4: NGƯỜI 1 – ĐỊA HÌNH 3D (TRÀ LENG) ===")
     run_nguoi_1()
 
@@ -36,4 +40,9 @@ if __name__ == "__main__":
         d = val["dry_2020_10_22_24"]
         print(f"  Kỳ ít mưa (22–24/10): High+VHigh={d['high_risk_area_km2']} km² | Detection={d['detection_rate_pct']}% | AUC={d['auc']}")
         print(f"  Bão Molave (26–28/10): High+VHigh={m['high_risk_area_km2']} km² | Detection={m['detection_rate_pct']}% | AUC={m['auc']}")
+        if m["auc"] < 0.70:
+            message = f"AUC Molave {m['auc']:.4f} chưa đạt mục tiêu 0,70. Chỉ dùng để phân tích hồi cứu."
+            if args.require_auc:
+                raise SystemExit(message)
+            print(message)
     print("\n=== HOÀN TẤT TOÀN BỘ PIPELINE 3 NGƯỜI ===")
