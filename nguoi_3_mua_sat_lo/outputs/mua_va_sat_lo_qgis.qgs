@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<qgis projectname="IE402 – Người 3: Mưa 10/2020 &amp; Vết sạt lở Bão Molave (Trà Leng)" version="3.34.0-Prizren">
+<qgis projectname="Trà Leng, tháng 10/2020" version="3.34.0-Prizren">
   <homePath path="" />
-  <title>IE402 – Người 3: Mưa 10/2020 &amp; Vết sạt lở Bão Molave (Trà Leng)</title>
+  <title>Trà Leng, tháng 10/2020</title>
   <projectCrs>
     <spatialrefsys nativeFormat="Wkt">
       <authid>EPSG:32648</authid>
@@ -25,75 +25,123 @@
   </mapcanvas>
   <layer-tree-group>
     <customproperties />
-    <layer-tree-layer id="rain_molave" name="Điểm mưa Bão Molave (26–28/10/2020)" checked="Qt::Checked" expanded="1" source="./rain_score_2020_10_26_28_molave_utm48n.tif" providerKey="gdal">
+    <layer-tree-layer id="molave_poly" name="Vết Molave từ S1" checked="Qt::Checked" expanded="1" source="./vet_molave_polygon.gpkg" providerKey="ogr">
       <customproperties />
     </layer-tree-layer>
-    <layer-tree-layer id="rain_dry" name="Điểm mưa Kỳ ít mưa (22–24/10/2020)" checked="Qt::Unchecked" expanded="1" source="./rain_score_2020_10_22_24_it_mua_utm48n.tif" providerKey="gdal">
+    <layer-tree-layer id="molave_sites" name="Điểm đại diện có cao độ" checked="Qt::Unchecked" expanded="1" source="./vet_sat_lo_molave_2020.gpkg" providerKey="ogr">
       <customproperties />
     </layer-tree-layer>
-    <layer-tree-layer id="molave_slides" name="Vết sạt lở Bão Molave 2020" checked="Qt::Checked" expanded="1" source="./vet_sat_lo_molave_2020.gpkg" providerKey="ogr">
+    <layer-tree-layer id="rain_score_molave" name="Điểm mưa 26–28/10" checked="Qt::Checked" expanded="1" source="./rain_score_2020_10_26_28_molave_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="rain_mm_molave" name="Tổng mưa (mm) 26–28/10" checked="Qt::Unchecked" expanded="1" source="./rain_mm_2020_10_26_28_molave_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="rain_score_dry" name="Điểm mưa 22–24/10" checked="Qt::Unchecked" expanded="1" source="./rain_score_2020_10_22_24_it_mua_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="rain_mm_dry" name="Tổng mưa (mm) 22–24/10" checked="Qt::Unchecked" expanded="1" source="./rain_mm_2020_10_22_24_it_mua_utm48n.tif" providerKey="gdal">
       <customproperties />
     </layer-tree-layer>
   </layer-tree-group>
   <projectlayers>
-    <maplayer type="raster" autoRefreshEnabled="0">
-      <id>rain_molave</id>
-      <datasource>./rain_score_2020_10_26_28_molave_utm48n.tif</datasource>
-      <layername>Điểm mưa Bão Molave (26–28/10/2020)</layername>
-      <provider>gdal</provider>
-      <srs>
-        <spatialrefsys>
-          <authid>EPSG:32648</authid>
-        </spatialrefsys>
-      </srs>
-      <pipe>
-        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
-          <rastershader>
-            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
-              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
-              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
-              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
-              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
-              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
-            </colorrampshader>
-          </rastershader>
-        </rasterrenderer>
-      </pipe>
-    </maplayer>
-    <maplayer type="raster" autoRefreshEnabled="0">
-      <id>rain_dry</id>
-      <datasource>./rain_score_2020_10_22_24_it_mua_utm48n.tif</datasource>
-      <layername>Điểm mưa Kỳ ít mưa (22–24/10/2020)</layername>
-      <provider>gdal</provider>
-      <srs>
-        <spatialrefsys>
-          <authid>EPSG:32648</authid>
-        </spatialrefsys>
-      </srs>
-      <pipe>
-        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
-          <rastershader>
-            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
-              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
-              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
-              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
-              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
-              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
-            </colorrampshader>
-          </rastershader>
-        </rasterrenderer>
-      </pipe>
-    </maplayer>
-    <maplayer type="vector" geometry="Point" autoRefreshEnabled="0">
-      <id>molave_slides</id>
-      <datasource>./vet_sat_lo_molave_2020.gpkg</datasource>
-      <layername>Vết sạt lở Bão Molave 2020</layername>
+    <maplayer type="vector" geometry="Polygon" autoRefreshEnabled="0">
+      <id>molave_poly</id>
+      <datasource>./vet_molave_polygon.gpkg</datasource>
+      <layername>Vết Molave từ S1</layername>
       <provider encoding="UTF-8">ogr</provider>
       <srs>
         <spatialrefsys>
           <authid>EPSG:32648</authid>
         </spatialrefsys>
       </srs>
+    </maplayer>
+    <maplayer type="vector" geometry="Point" autoRefreshEnabled="0">
+      <id>molave_sites</id>
+      <datasource>./vet_sat_lo_molave_2020.gpkg</datasource>
+      <layername>Điểm đại diện có cao độ</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>rain_score_molave</id>
+      <datasource>./rain_score_2020_10_26_28_molave_utm48n.tif</datasource>
+      <layername>Điểm mưa 26–28/10</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>rain_mm_molave</id>
+      <datasource>./rain_mm_2020_10_26_28_molave_utm48n.tif</datasource>
+      <layername>Tổng mưa (mm) 26–28/10</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandgray" grayBand="1" opacity="1" />
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>rain_score_dry</id>
+      <datasource>./rain_score_2020_10_22_24_it_mua_utm48n.tif</datasource>
+      <layername>Điểm mưa 22–24/10</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>rain_mm_dry</id>
+      <datasource>./rain_mm_2020_10_22_24_it_mua_utm48n.tif</datasource>
+      <layername>Tổng mưa (mm) 22–24/10</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandgray" grayBand="1" opacity="1" />
+      </pipe>
     </maplayer>
   </projectlayers>
   <properties>
