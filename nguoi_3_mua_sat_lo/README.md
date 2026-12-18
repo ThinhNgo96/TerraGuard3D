@@ -1,20 +1,12 @@
-# Người 3 – Mưa và Vết sạt lở (Trà Leng, Bão Molave 10/2020)
+# Mưa và sạt lở ở Trà Leng
 
-## Dữ liệu đầu vào (`inputs/`) — Chỉnh sửa trực tiếp bằng Excel / Text Editor
-- `inputs/era5_oct2020_stations_raw.json`: Chuỗi lượng mưa tháng 10/2020 lưu cục bộ (tải từ Open-Meteo ERA5 Archive).
-- `inputs/rain_thresholds.csv`: Bộ ngưỡng dùng chung để chấm điểm `1–5` cho cả 2 kỳ mưa.
-- `inputs/vet_sat_lo_molave_raw.csv`: Danh sách tọa độ và mô tả các vết sạt lở do Bão Molave (có thể thêm/sửa dòng trực tiếp).
+[Xem phần báo cáo và bốn hình](BAO_CAO.md). Mở `outputs/mua_va_sat_lo_qgis.qgs` để xem các lớp hoặc chạy `python nguoi_3_mua_sat_lo/run.py` từ thư mục gốc.
 
-## Sản phẩm bàn giao (`outputs/`)
-1. `rain_mm_2020_10_26_28_molave_utm48n.tif` & `rain_score_2020_10_26_28_molave_utm48n.tif`.
-2. `rain_mm_2020_10_22_24_it_mua_utm48n.tif` & `rain_score_2020_10_22_24_it_mua_utm48n.tif`.
-3. `bieu_do_mua_thang10_2020.png` & `mua_thang10_2020.csv`.
-4. `vet_sat_lo_molave_2020.gpkg` & `.geojson`.
-5. `kiem_chung_molave_vs_it_mua.json` & `.png` — Kiểm chứng ROC-AUC và đối chiếu 2 kỳ mưa.
-6. `mua_va_sat_lo_qgis.qgs` — Dự án QGIS của Người 3.
+- `mua.py` đọc mưa ngày, tính IDW theo quy trình nhóm và xuất GeoTIFF.
+- `chuan_bi.py` trích dữ liệu đầu vào từ phụ lục S1. Bản cắt đã nằm trong `inputs`.
+- `doi_chieu.py` tính phần giao đa giác, tỷ lệ theo điểm và AUC.
+- `hinh.py` vẽ biểu đồ, hai bản đồ so sánh và hình cận cảnh.
+- `run.py` kiểm tra lưới với DEM và đối chiếu LSI trước khi xuất số liệu.
+- Chạy `python nguoi_3_mua_sat_lo/kiem_tra.py` từ thư mục gốc để kiểm tra kết quả với DEM của người 1 và hai bản đồ LSI của người 2.
 
-## Cách tự chỉnh sửa & chạy lại
-```bash
-backend/.venv/bin/python nguoi_3_mua_sat_lo/run.py            # Chạy từ inputs/ cục bộ
-backend/.venv/bin/python nguoi_3_mua_sat_lo/run.py --refresh  # Tải lại mưa ERA5 từ API
-```
+Trong WebGIS, mỗi vết là một điểm Z đại diện. Khi tính diện tích dùng `outputs/vet_molave_polygon.gpkg`. Bản này giữ 115 đa giác có mã Landslide bằng 1 trong S1. Đọc mục 3 của báo cáo trước khi so sánh với bản mẫu 10 điểm.

@@ -1,300 +1,1650 @@
 {
-  "positive_count": 10,
-  "negative_count": 40,
-  "molave_2020_10_26_28": {
-    "auc": 0.96,
-    "detection_rate_pct": 100.0,
-    "mean_lsi_at_slides": 4.28,
-    "high_risk_area_km2": 115.22,
-    "roc_curve": [
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.2
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.4
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.6
-      },
-      {
-        "fpr": 0.025,
-        "tpr": 0.7
-      },
-      {
-        "fpr": 0.075,
-        "tpr": 0.7
-      },
-      {
-        "fpr": 0.125,
-        "tpr": 0.7
-      },
-      {
-        "fpr": 0.125,
-        "tpr": 0.9
-      },
-      {
-        "fpr": 0.15,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.2,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.25,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.3,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.35,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.4,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.45,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.5,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.55,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.6,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.65,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.7,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.75,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.8,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.85,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.95,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      }
-    ]
+  "positive_count": 115,
+  "negative_count": 142740,
+  "slide_union_m2": 86727.794,
+  "weights": {
+    "slope": 0.4,
+    "lithology": 0.3,
+    "rain": 0.3
   },
+  "sample": "One interior point per Landslide=1 polygon vs all pixels outside S1 features",
   "dry_2020_10_22_24": {
-    "auc": 0.96,
-    "detection_rate_pct": 70.0,
-    "mean_lsi_at_slides": 3.08,
-    "high_risk_area_km2": 41.06,
+    "auc": 0.5628,
     "roc_curve": [
       {
         "fpr": 0.0,
         "tpr": 0.0
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.2
+        "fpr": 0.01,
+        "tpr": 0.014396
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.4
+        "fpr": 0.02,
+        "tpr": 0.028792
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.6
+        "fpr": 0.03,
+        "tpr": 0.043188
       },
       {
-        "fpr": 0.025,
-        "tpr": 0.7
+        "fpr": 0.04,
+        "tpr": 0.055005
       },
       {
-        "fpr": 0.075,
-        "tpr": 0.7
+        "fpr": 0.05,
+        "tpr": 0.066769
       },
       {
-        "fpr": 0.125,
-        "tpr": 0.7
+        "fpr": 0.06,
+        "tpr": 0.078532
       },
       {
-        "fpr": 0.125,
-        "tpr": 0.9
+        "fpr": 0.07,
+        "tpr": 0.090296
+      },
+      {
+        "fpr": 0.08,
+        "tpr": 0.10206
+      },
+      {
+        "fpr": 0.09,
+        "tpr": 0.113824
+      },
+      {
+        "fpr": 0.1,
+        "tpr": 0.125588
+      },
+      {
+        "fpr": 0.11,
+        "tpr": 0.137351
+      },
+      {
+        "fpr": 0.12,
+        "tpr": 0.149115
+      },
+      {
+        "fpr": 0.13,
+        "tpr": 0.160879
+      },
+      {
+        "fpr": 0.14,
+        "tpr": 0.172643
       },
       {
         "fpr": 0.15,
-        "tpr": 1.0
+        "tpr": 0.184407
+      },
+      {
+        "fpr": 0.16,
+        "tpr": 0.19617
+      },
+      {
+        "fpr": 0.17,
+        "tpr": 0.207934
+      },
+      {
+        "fpr": 0.18,
+        "tpr": 0.219698
+      },
+      {
+        "fpr": 0.19,
+        "tpr": 0.231462
       },
       {
         "fpr": 0.2,
-        "tpr": 1.0
+        "tpr": 0.243226
+      },
+      {
+        "fpr": 0.21,
+        "tpr": 0.254989
+      },
+      {
+        "fpr": 0.22,
+        "tpr": 0.266753
+      },
+      {
+        "fpr": 0.23,
+        "tpr": 0.279958
+      },
+      {
+        "fpr": 0.24,
+        "tpr": 0.293616
       },
       {
         "fpr": 0.25,
-        "tpr": 1.0
+        "tpr": 0.307274
+      },
+      {
+        "fpr": 0.26,
+        "tpr": 0.320932
+      },
+      {
+        "fpr": 0.27,
+        "tpr": 0.334589
+      },
+      {
+        "fpr": 0.28,
+        "tpr": 0.348247
+      },
+      {
+        "fpr": 0.29,
+        "tpr": 0.361905
       },
       {
         "fpr": 0.3,
-        "tpr": 1.0
+        "tpr": 0.375563
+      },
+      {
+        "fpr": 0.31,
+        "tpr": 0.38922
+      },
+      {
+        "fpr": 0.32,
+        "tpr": 0.4
+      },
+      {
+        "fpr": 0.33,
+        "tpr": 0.407111
+      },
+      {
+        "fpr": 0.34,
+        "tpr": 0.4172
       },
       {
         "fpr": 0.35,
-        "tpr": 1.0
+        "tpr": 0.427288
+      },
+      {
+        "fpr": 0.36,
+        "tpr": 0.437376
+      },
+      {
+        "fpr": 0.37,
+        "tpr": 0.447464
+      },
+      {
+        "fpr": 0.38,
+        "tpr": 0.457552
+      },
+      {
+        "fpr": 0.39,
+        "tpr": 0.46764
       },
       {
         "fpr": 0.4,
-        "tpr": 1.0
+        "tpr": 0.477729
+      },
+      {
+        "fpr": 0.41,
+        "tpr": 0.487817
+      },
+      {
+        "fpr": 0.42,
+        "tpr": 0.497905
+      },
+      {
+        "fpr": 0.43,
+        "tpr": 0.507993
+      },
+      {
+        "fpr": 0.44,
+        "tpr": 0.518081
       },
       {
         "fpr": 0.45,
-        "tpr": 1.0
+        "tpr": 0.528169
+      },
+      {
+        "fpr": 0.46,
+        "tpr": 0.538258
+      },
+      {
+        "fpr": 0.47,
+        "tpr": 0.548346
+      },
+      {
+        "fpr": 0.48,
+        "tpr": 0.558434
+      },
+      {
+        "fpr": 0.49,
+        "tpr": 0.567643
       },
       {
         "fpr": 0.5,
-        "tpr": 1.0
+        "tpr": 0.575047
+      },
+      {
+        "fpr": 0.51,
+        "tpr": 0.582452
+      },
+      {
+        "fpr": 0.52,
+        "tpr": 0.589856
+      },
+      {
+        "fpr": 0.53,
+        "tpr": 0.600327
+      },
+      {
+        "fpr": 0.54,
+        "tpr": 0.611543
       },
       {
         "fpr": 0.55,
-        "tpr": 1.0
+        "tpr": 0.622759
+      },
+      {
+        "fpr": 0.56,
+        "tpr": 0.633975
+      },
+      {
+        "fpr": 0.57,
+        "tpr": 0.645192
+      },
+      {
+        "fpr": 0.58,
+        "tpr": 0.656408
+      },
+      {
+        "fpr": 0.59,
+        "tpr": 0.668425
       },
       {
         "fpr": 0.6,
-        "tpr": 1.0
+        "tpr": 0.68097
+      },
+      {
+        "fpr": 0.61,
+        "tpr": 0.693516
+      },
+      {
+        "fpr": 0.62,
+        "tpr": 0.706062
+      },
+      {
+        "fpr": 0.63,
+        "tpr": 0.718607
+      },
+      {
+        "fpr": 0.64,
+        "tpr": 0.731153
       },
       {
         "fpr": 0.65,
-        "tpr": 1.0
+        "tpr": 0.743698
+      },
+      {
+        "fpr": 0.66,
+        "tpr": 0.756244
+      },
+      {
+        "fpr": 0.67,
+        "tpr": 0.76879
+      },
+      {
+        "fpr": 0.68,
+        "tpr": 0.781335
+      },
+      {
+        "fpr": 0.69,
+        "tpr": 0.793881
       },
       {
         "fpr": 0.7,
-        "tpr": 1.0
+        "tpr": 0.806426
+      },
+      {
+        "fpr": 0.71,
+        "tpr": 0.818972
+      },
+      {
+        "fpr": 0.72,
+        "tpr": 0.831518
+      },
+      {
+        "fpr": 0.73,
+        "tpr": 0.844063
+      },
+      {
+        "fpr": 0.74,
+        "tpr": 0.853723
       },
       {
         "fpr": 0.75,
-        "tpr": 1.0
+        "tpr": 0.858104
+      },
+      {
+        "fpr": 0.76,
+        "tpr": 0.862485
+      },
+      {
+        "fpr": 0.77,
+        "tpr": 0.866867
+      },
+      {
+        "fpr": 0.78,
+        "tpr": 0.871248
+      },
+      {
+        "fpr": 0.79,
+        "tpr": 0.875629
       },
       {
         "fpr": 0.8,
-        "tpr": 1.0
+        "tpr": 0.88001
+      },
+      {
+        "fpr": 0.81,
+        "tpr": 0.884392
+      },
+      {
+        "fpr": 0.82,
+        "tpr": 0.890322
+      },
+      {
+        "fpr": 0.83,
+        "tpr": 0.89844
+      },
+      {
+        "fpr": 0.84,
+        "tpr": 0.906558
       },
       {
         "fpr": 0.85,
-        "tpr": 1.0
+        "tpr": 0.914676
+      },
+      {
+        "fpr": 0.86,
+        "tpr": 0.922713
+      },
+      {
+        "fpr": 0.87,
+        "tpr": 0.930211
+      },
+      {
+        "fpr": 0.88,
+        "tpr": 0.93771
+      },
+      {
+        "fpr": 0.89,
+        "tpr": 0.945208
       },
       {
         "fpr": 0.9,
-        "tpr": 1.0
+        "tpr": 0.95183
+      },
+      {
+        "fpr": 0.91,
+        "tpr": 0.957982
+      },
+      {
+        "fpr": 0.92,
+        "tpr": 0.964134
+      },
+      {
+        "fpr": 0.93,
+        "tpr": 0.970286
+      },
+      {
+        "fpr": 0.94,
+        "tpr": 0.976438
       },
       {
         "fpr": 0.95,
-        "tpr": 1.0
+        "tpr": 0.98259
+      },
+      {
+        "fpr": 0.96,
+        "tpr": 0.988742
+      },
+      {
+        "fpr": 0.97,
+        "tpr": 0.991344
+      },
+      {
+        "fpr": 0.98,
+        "tpr": 0.99423
+      },
+      {
+        "fpr": 0.99,
+        "tpr": 0.997115
       },
       {
         "fpr": 1.0,
         "tpr": 1.0
       }
-    ]
+    ],
+    "mean_lsi_at_slides": 2.721,
+    "detection_rate_pct": 40.0,
+    "high_point_count": 46,
+    "high_risk_area_km2": 41.0589,
+    "high_area_pct": 31.847,
+    "slide_high_area_m2": 40426.177,
+    "slide_high_pct": 46.613
+  },
+  "molave_2020_10_26_28": {
+    "auc": 0.563,
+    "roc_curve": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.01,
+        "tpr": 0.014396
+      },
+      {
+        "fpr": 0.02,
+        "tpr": 0.028792
+      },
+      {
+        "fpr": 0.03,
+        "tpr": 0.043188
+      },
+      {
+        "fpr": 0.04,
+        "tpr": 0.055005
+      },
+      {
+        "fpr": 0.05,
+        "tpr": 0.066769
+      },
+      {
+        "fpr": 0.06,
+        "tpr": 0.078532
+      },
+      {
+        "fpr": 0.07,
+        "tpr": 0.090296
+      },
+      {
+        "fpr": 0.08,
+        "tpr": 0.10206
+      },
+      {
+        "fpr": 0.09,
+        "tpr": 0.113824
+      },
+      {
+        "fpr": 0.1,
+        "tpr": 0.125588
+      },
+      {
+        "fpr": 0.11,
+        "tpr": 0.137351
+      },
+      {
+        "fpr": 0.12,
+        "tpr": 0.149115
+      },
+      {
+        "fpr": 0.13,
+        "tpr": 0.160879
+      },
+      {
+        "fpr": 0.14,
+        "tpr": 0.172643
+      },
+      {
+        "fpr": 0.15,
+        "tpr": 0.184407
+      },
+      {
+        "fpr": 0.16,
+        "tpr": 0.19617
+      },
+      {
+        "fpr": 0.17,
+        "tpr": 0.207934
+      },
+      {
+        "fpr": 0.18,
+        "tpr": 0.219698
+      },
+      {
+        "fpr": 0.19,
+        "tpr": 0.231462
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.243226
+      },
+      {
+        "fpr": 0.21,
+        "tpr": 0.254989
+      },
+      {
+        "fpr": 0.22,
+        "tpr": 0.266753
+      },
+      {
+        "fpr": 0.23,
+        "tpr": 0.279958
+      },
+      {
+        "fpr": 0.24,
+        "tpr": 0.293616
+      },
+      {
+        "fpr": 0.25,
+        "tpr": 0.307274
+      },
+      {
+        "fpr": 0.26,
+        "tpr": 0.320932
+      },
+      {
+        "fpr": 0.27,
+        "tpr": 0.334589
+      },
+      {
+        "fpr": 0.28,
+        "tpr": 0.348247
+      },
+      {
+        "fpr": 0.29,
+        "tpr": 0.361905
+      },
+      {
+        "fpr": 0.3,
+        "tpr": 0.375563
+      },
+      {
+        "fpr": 0.31,
+        "tpr": 0.38922
+      },
+      {
+        "fpr": 0.32,
+        "tpr": 0.4
+      },
+      {
+        "fpr": 0.33,
+        "tpr": 0.407196
+      },
+      {
+        "fpr": 0.34,
+        "tpr": 0.417284
+      },
+      {
+        "fpr": 0.35,
+        "tpr": 0.427373
+      },
+      {
+        "fpr": 0.36,
+        "tpr": 0.437461
+      },
+      {
+        "fpr": 0.37,
+        "tpr": 0.447549
+      },
+      {
+        "fpr": 0.38,
+        "tpr": 0.457637
+      },
+      {
+        "fpr": 0.39,
+        "tpr": 0.467725
+      },
+      {
+        "fpr": 0.4,
+        "tpr": 0.477813
+      },
+      {
+        "fpr": 0.41,
+        "tpr": 0.487902
+      },
+      {
+        "fpr": 0.42,
+        "tpr": 0.49799
+      },
+      {
+        "fpr": 0.43,
+        "tpr": 0.508078
+      },
+      {
+        "fpr": 0.44,
+        "tpr": 0.518166
+      },
+      {
+        "fpr": 0.45,
+        "tpr": 0.528254
+      },
+      {
+        "fpr": 0.46,
+        "tpr": 0.538342
+      },
+      {
+        "fpr": 0.47,
+        "tpr": 0.548431
+      },
+      {
+        "fpr": 0.48,
+        "tpr": 0.558519
+      },
+      {
+        "fpr": 0.49,
+        "tpr": 0.567661
+      },
+      {
+        "fpr": 0.5,
+        "tpr": 0.57512
+      },
+      {
+        "fpr": 0.51,
+        "tpr": 0.582579
+      },
+      {
+        "fpr": 0.52,
+        "tpr": 0.590039
+      },
+      {
+        "fpr": 0.53,
+        "tpr": 0.600617
+      },
+      {
+        "fpr": 0.54,
+        "tpr": 0.611834
+      },
+      {
+        "fpr": 0.55,
+        "tpr": 0.62305
+      },
+      {
+        "fpr": 0.56,
+        "tpr": 0.634266
+      },
+      {
+        "fpr": 0.57,
+        "tpr": 0.645482
+      },
+      {
+        "fpr": 0.58,
+        "tpr": 0.656699
+      },
+      {
+        "fpr": 0.59,
+        "tpr": 0.66875
+      },
+      {
+        "fpr": 0.6,
+        "tpr": 0.681296
+      },
+      {
+        "fpr": 0.61,
+        "tpr": 0.693841
+      },
+      {
+        "fpr": 0.62,
+        "tpr": 0.706387
+      },
+      {
+        "fpr": 0.63,
+        "tpr": 0.718932
+      },
+      {
+        "fpr": 0.64,
+        "tpr": 0.731478
+      },
+      {
+        "fpr": 0.65,
+        "tpr": 0.744024
+      },
+      {
+        "fpr": 0.66,
+        "tpr": 0.756569
+      },
+      {
+        "fpr": 0.67,
+        "tpr": 0.769115
+      },
+      {
+        "fpr": 0.68,
+        "tpr": 0.78166
+      },
+      {
+        "fpr": 0.69,
+        "tpr": 0.794206
+      },
+      {
+        "fpr": 0.7,
+        "tpr": 0.806752
+      },
+      {
+        "fpr": 0.71,
+        "tpr": 0.819297
+      },
+      {
+        "fpr": 0.72,
+        "tpr": 0.831843
+      },
+      {
+        "fpr": 0.73,
+        "tpr": 0.844388
+      },
+      {
+        "fpr": 0.74,
+        "tpr": 0.853739
+      },
+      {
+        "fpr": 0.75,
+        "tpr": 0.858166
+      },
+      {
+        "fpr": 0.76,
+        "tpr": 0.862594
+      },
+      {
+        "fpr": 0.77,
+        "tpr": 0.867021
+      },
+      {
+        "fpr": 0.78,
+        "tpr": 0.871449
+      },
+      {
+        "fpr": 0.79,
+        "tpr": 0.875876
+      },
+      {
+        "fpr": 0.8,
+        "tpr": 0.880303
+      },
+      {
+        "fpr": 0.81,
+        "tpr": 0.884731
+      },
+      {
+        "fpr": 0.82,
+        "tpr": 0.890993
+      },
+      {
+        "fpr": 0.83,
+        "tpr": 0.899111
+      },
+      {
+        "fpr": 0.84,
+        "tpr": 0.907229
+      },
+      {
+        "fpr": 0.85,
+        "tpr": 0.915347
+      },
+      {
+        "fpr": 0.86,
+        "tpr": 0.923333
+      },
+      {
+        "fpr": 0.87,
+        "tpr": 0.930831
+      },
+      {
+        "fpr": 0.88,
+        "tpr": 0.93833
+      },
+      {
+        "fpr": 0.89,
+        "tpr": 0.945828
+      },
+      {
+        "fpr": 0.9,
+        "tpr": 0.951973
+      },
+      {
+        "fpr": 0.91,
+        "tpr": 0.958345
+      },
+      {
+        "fpr": 0.92,
+        "tpr": 0.964717
+      },
+      {
+        "fpr": 0.93,
+        "tpr": 0.971088
+      },
+      {
+        "fpr": 0.94,
+        "tpr": 0.97746
+      },
+      {
+        "fpr": 0.95,
+        "tpr": 0.983832
+      },
+      {
+        "fpr": 0.96,
+        "tpr": 0.990204
+      },
+      {
+        "fpr": 0.97,
+        "tpr": 0.991348
+      },
+      {
+        "fpr": 0.98,
+        "tpr": 0.994504
+      },
+      {
+        "fpr": 0.99,
+        "tpr": 0.99766
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "mean_lsi_at_slides": 3.921,
+    "detection_rate_pct": 94.78,
+    "high_point_count": 109,
+    "high_risk_area_km2": 115.2198,
+    "high_area_pct": 89.37,
+    "slide_high_area_m2": 83988.856,
+    "slide_high_pct": 96.842
   },
   "events": [
     {
-      "name": "Sạt lở núi Thôn 1 – Trà Leng (28/10/2020)",
-      "date": "2020-10-28",
-      "slope_deg": 24.4,
+      "name": "Molave #3580",
+      "date": "2020-10",
+      "slope_deg": 34.6,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #3632",
+      "date": "2020-10",
+      "slope_deg": 22.6,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #3717",
+      "date": "2020-10",
+      "slope_deg": 33.1,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #3731",
+      "date": "2020-10",
+      "slope_deg": 24.2,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #3742",
+      "date": "2020-10",
+      "slope_deg": 28.6,
       "lsi_molave": 4.2,
       "lsi_dry": 3.0
     },
     {
-      "name": "Sạt lở tuyến ĐH3 Trà Dơn – Trà Leng",
-      "date": "2020-10-28",
+      "name": "Molave #3778",
+      "date": "2020-10",
+      "slope_deg": 34.0,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #3876",
+      "date": "2020-10",
+      "slope_deg": 23.7,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #3933",
+      "date": "2020-10",
+      "slope_deg": 47.5,
+      "lsi_molave": 5.0,
+      "lsi_dry": 3.8
+    },
+    {
+      "name": "Molave #3941",
+      "date": "2020-10",
+      "slope_deg": 28.7,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #3973",
+      "date": "2020-10",
+      "slope_deg": 13.0,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #3982",
+      "date": "2020-10",
+      "slope_deg": 20.6,
+      "lsi_molave": 3.3,
+      "lsi_dry": 2.1
+    },
+    {
+      "name": "Molave #3986",
+      "date": "2020-10",
+      "slope_deg": 24.6,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #4005",
+      "date": "2020-10",
+      "slope_deg": 25.9,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #4012",
+      "date": "2020-10",
+      "slope_deg": 33.3,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #4018",
+      "date": "2020-10",
+      "slope_deg": 44.1,
+      "lsi_molave": 5.0,
+      "lsi_dry": 3.8
+    },
+    {
+      "name": "Molave #4023",
+      "date": "2020-10",
+      "slope_deg": 33.4,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #4028",
+      "date": "2020-10",
+      "slope_deg": 25.8,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #4041",
+      "date": "2020-10",
       "slope_deg": 16.9,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #4061",
+      "date": "2020-10",
+      "slope_deg": 2.2,
+      "lsi_molave": 3.1,
+      "lsi_dry": 1.9
+    },
+    {
+      "name": "Molave #4142",
+      "date": "2020-10",
+      "slope_deg": 13.3,
+      "lsi_molave": 2.9,
+      "lsi_dry": 1.7
+    },
+    {
+      "name": "Molave #4235",
+      "date": "2020-10",
+      "slope_deg": 29.7,
+      "lsi_molave": 3.3,
+      "lsi_dry": 2.1
+    },
+    {
+      "name": "Molave #4295",
+      "date": "2020-10",
+      "slope_deg": 19.8,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #4296",
+      "date": "2020-10",
+      "slope_deg": 34.5,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #4310",
+      "date": "2020-10",
+      "slope_deg": 35.1,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #4318",
+      "date": "2020-10",
+      "slope_deg": 24.2,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #4321",
+      "date": "2020-10",
+      "slope_deg": 29.2,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #4338",
+      "date": "2020-10",
+      "slope_deg": 18.1,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #4380",
+      "date": "2020-10",
+      "slope_deg": 15.8,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #4422",
+      "date": "2020-10",
+      "slope_deg": 35.9,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #4465",
+      "date": "2020-10",
+      "slope_deg": 31.5,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #4529",
+      "date": "2020-10",
+      "slope_deg": 20.8,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #4564",
+      "date": "2020-10",
+      "slope_deg": 12.9,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #4583",
+      "date": "2020-10",
+      "slope_deg": 24.0,
       "lsi_molave": 3.6,
       "lsi_dry": 2.4
     },
     {
-      "name": "Trượt đất sườn Tây Bắc Trà Leng",
-      "date": "2020-10-28",
-      "slope_deg": 33.5,
+      "name": "Molave #4595",
+      "date": "2020-10",
+      "slope_deg": 15.8,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #4691",
+      "date": "2020-10",
+      "slope_deg": 17.1,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #5053",
+      "date": "2020-10",
+      "slope_deg": 11.6,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #5066",
+      "date": "2020-10",
+      "slope_deg": 26.2,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #5122",
+      "date": "2020-10",
+      "slope_deg": 20.7,
+      "lsi_molave": 3.6,
+      "lsi_dry": 2.4
+    },
+    {
+      "name": "Molave #5213",
+      "date": "2020-10",
+      "slope_deg": 28.7,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5238",
+      "date": "2020-10",
+      "slope_deg": 28.8,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5240",
+      "date": "2020-10",
+      "slope_deg": 37.4,
       "lsi_molave": 4.6,
       "lsi_dry": 3.4
     },
     {
-      "name": "Sạt lở suối Nước Chè – thượng lưu Sông Leng",
-      "date": "2020-10-28",
-      "slope_deg": 28.1,
+      "name": "Molave #5257",
+      "date": "2020-10",
+      "slope_deg": 41.4,
+      "lsi_molave": 5.0,
+      "lsi_dry": 3.8
+    },
+    {
+      "name": "Molave #5275",
+      "date": "2020-10",
+      "slope_deg": 31.1,
       "lsi_molave": 4.6,
       "lsi_dry": 3.4
     },
     {
-      "name": "Trượt lở sườn đồi Nóc Ông Lục – Trà Leng",
-      "date": "2020-10-28",
+      "name": "Molave #5282",
+      "date": "2020-10",
+      "slope_deg": 23.1,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #5285",
+      "date": "2020-10",
+      "slope_deg": 27.8,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5288",
+      "date": "2020-10",
+      "slope_deg": 26.7,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #5293",
+      "date": "2020-10",
+      "slope_deg": 26.8,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #5297",
+      "date": "2020-10",
+      "slope_deg": 36.5,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #5310",
+      "date": "2020-10",
+      "slope_deg": 53.5,
+      "lsi_molave": 5.0,
+      "lsi_dry": 3.8
+    },
+    {
+      "name": "Molave #5320",
+      "date": "2020-10",
+      "slope_deg": 18.7,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #5322",
+      "date": "2020-10",
+      "slope_deg": 9.0,
+      "lsi_molave": 3.1,
+      "lsi_dry": 1.9
+    },
+    {
+      "name": "Molave #5325",
+      "date": "2020-10",
+      "slope_deg": 24.6,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #5338",
+      "date": "2020-10",
+      "slope_deg": 31.3,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #5343",
+      "date": "2020-10",
+      "slope_deg": 23.9,
+      "lsi_molave": 3.6,
+      "lsi_dry": 2.4
+    },
+    {
+      "name": "Molave #5346",
+      "date": "2020-10",
+      "slope_deg": 27.3,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5352",
+      "date": "2020-10",
+      "slope_deg": 40.0,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #5356",
+      "date": "2020-10",
+      "slope_deg": 19.0,
+      "lsi_molave": 3.2,
+      "lsi_dry": 2.0
+    },
+    {
+      "name": "Molave #5357",
+      "date": "2020-10",
+      "slope_deg": 29.9,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5366",
+      "date": "2020-10",
+      "slope_deg": 27.6,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5367",
+      "date": "2020-10",
+      "slope_deg": 28.7,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5369",
+      "date": "2020-10",
+      "slope_deg": 16.1,
+      "lsi_molave": 3.2,
+      "lsi_dry": 2.0
+    },
+    {
+      "name": "Molave #5378",
+      "date": "2020-10",
+      "slope_deg": 30.1,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #5381",
+      "date": "2020-10",
+      "slope_deg": 20.0,
+      "lsi_molave": 3.2,
+      "lsi_dry": 2.0
+    },
+    {
+      "name": "Molave #5383",
+      "date": "2020-10",
+      "slope_deg": 27.5,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5384",
+      "date": "2020-10",
+      "slope_deg": 34.9,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #5385",
+      "date": "2020-10",
+      "slope_deg": 38.2,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #5671",
+      "date": "2020-10",
+      "slope_deg": 28.8,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #5672",
+      "date": "2020-10",
+      "slope_deg": 10.9,
+      "lsi_molave": 2.9,
+      "lsi_dry": 1.7
+    },
+    {
+      "name": "Molave #7259",
+      "date": "2020-10",
+      "slope_deg": 10.7,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #7264",
+      "date": "2020-10",
+      "slope_deg": 9.2,
+      "lsi_molave": 3.1,
+      "lsi_dry": 1.9
+    },
+    {
+      "name": "Molave #7286",
+      "date": "2020-10",
+      "slope_deg": 30.8,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7295",
+      "date": "2020-10",
       "slope_deg": 22.5,
       "lsi_molave": 3.9,
       "lsi_dry": 2.7
     },
     {
-      "name": "Trượt lở khu vực Trà Don – Tắc Pỏ",
-      "date": "2020-10-28",
-      "slope_deg": 24.7,
-      "lsi_molave": 4.2,
-      "lsi_dry": 3.0
-    },
-    {
-      "name": "Trượt đất đồi cao xã Trà Dơn",
-      "date": "2020-10-28",
-      "slope_deg": 41.8,
-      "lsi_molave": 5.0,
-      "lsi_dry": 3.8
-    },
-    {
-      "name": "Sạt lở Quốc lộ 40B – Trà Mai",
-      "date": "2020-10-28",
-      "slope_deg": 17.1,
+      "name": "Molave #7300",
+      "date": "2020-10",
+      "slope_deg": 22.3,
       "lsi_molave": 3.9,
       "lsi_dry": 2.7
     },
     {
-      "name": "Sạt lở ven sông Tranh – đoạn Trà Mai",
-      "date": "2020-10-29",
-      "slope_deg": 23.8,
+      "name": "Molave #7328",
+      "date": "2020-10",
+      "slope_deg": 30.0,
+      "lsi_molave": 3.7,
+      "lsi_dry": 2.5
+    },
+    {
+      "name": "Molave #7330",
+      "date": "2020-10",
+      "slope_deg": 15.1,
+      "lsi_molave": 2.9,
+      "lsi_dry": 1.7
+    },
+    {
+      "name": "Molave #7347",
+      "date": "2020-10",
+      "slope_deg": 22.6,
+      "lsi_molave": 3.3,
+      "lsi_dry": 2.1
+    },
+    {
+      "name": "Molave #7360",
+      "date": "2020-10",
+      "slope_deg": 28.4,
       "lsi_molave": 4.2,
       "lsi_dry": 3.0
     },
     {
-      "name": "Sạt lở taluy sườn Đông Trà Leng",
-      "date": "2020-10-28",
-      "slope_deg": 27.4,
+      "name": "Molave #7400",
+      "date": "2020-10",
+      "slope_deg": 34.8,
       "lsi_molave": 4.6,
       "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7438",
+      "date": "2020-10",
+      "slope_deg": 21.5,
+      "lsi_molave": 3.3,
+      "lsi_dry": 2.1
+    },
+    {
+      "name": "Molave #7439",
+      "date": "2020-10",
+      "slope_deg": 31.7,
+      "lsi_molave": 3.7,
+      "lsi_dry": 2.5
+    },
+    {
+      "name": "Molave #7440",
+      "date": "2020-10",
+      "slope_deg": 31.7,
+      "lsi_molave": 3.7,
+      "lsi_dry": 2.5
+    },
+    {
+      "name": "Molave #7443",
+      "date": "2020-10",
+      "slope_deg": 15.4,
+      "lsi_molave": 2.9,
+      "lsi_dry": 1.7
+    },
+    {
+      "name": "Molave #7448",
+      "date": "2020-10",
+      "slope_deg": 6.4,
+      "lsi_molave": 2.5,
+      "lsi_dry": 1.3
+    },
+    {
+      "name": "Molave #7449",
+      "date": "2020-10",
+      "slope_deg": 19.8,
+      "lsi_molave": 2.9,
+      "lsi_dry": 1.7
+    },
+    {
+      "name": "Molave #7451",
+      "date": "2020-10",
+      "slope_deg": 37.0,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7461",
+      "date": "2020-10",
+      "slope_deg": 29.2,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #7463",
+      "date": "2020-10",
+      "slope_deg": 25.7,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #7471",
+      "date": "2020-10",
+      "slope_deg": 10.5,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #7475",
+      "date": "2020-10",
+      "slope_deg": 14.7,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #7517",
+      "date": "2020-10",
+      "slope_deg": 26.2,
+      "lsi_molave": 3.6,
+      "lsi_dry": 2.4
+    },
+    {
+      "name": "Molave #7521",
+      "date": "2020-10",
+      "slope_deg": 38.3,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7536",
+      "date": "2020-10",
+      "slope_deg": 18.8,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #7545",
+      "date": "2020-10",
+      "slope_deg": 31.9,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7549",
+      "date": "2020-10",
+      "slope_deg": 34.5,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7561",
+      "date": "2020-10",
+      "slope_deg": 21.4,
+      "lsi_molave": 3.6,
+      "lsi_dry": 2.4
+    },
+    {
+      "name": "Molave #7569",
+      "date": "2020-10",
+      "slope_deg": 32.2,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7583",
+      "date": "2020-10",
+      "slope_deg": 18.4,
+      "lsi_molave": 3.2,
+      "lsi_dry": 2.0
+    },
+    {
+      "name": "Molave #7628",
+      "date": "2020-10",
+      "slope_deg": 16.1,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #7674",
+      "date": "2020-10",
+      "slope_deg": 30.5,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #7913",
+      "date": "2020-10",
+      "slope_deg": 11.3,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #7914",
+      "date": "2020-10",
+      "slope_deg": 13.4,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #7945",
+      "date": "2020-10",
+      "slope_deg": 25.5,
+      "lsi_molave": 3.6,
+      "lsi_dry": 2.4
+    },
+    {
+      "name": "Molave #7997",
+      "date": "2020-10",
+      "slope_deg": 23.8,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #8014",
+      "date": "2020-10",
+      "slope_deg": 20.5,
+      "lsi_molave": 3.6,
+      "lsi_dry": 2.4
+    },
+    {
+      "name": "Molave #8044",
+      "date": "2020-10",
+      "slope_deg": 20.2,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #8051",
+      "date": "2020-10",
+      "slope_deg": 23.4,
+      "lsi_molave": 3.9,
+      "lsi_dry": 2.7
+    },
+    {
+      "name": "Molave #8054",
+      "date": "2020-10",
+      "slope_deg": 49.2,
+      "lsi_molave": 5.0,
+      "lsi_dry": 3.8
+    },
+    {
+      "name": "Molave #8063",
+      "date": "2020-10",
+      "slope_deg": 10.6,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #8066",
+      "date": "2020-10",
+      "slope_deg": 15.0,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #8067",
+      "date": "2020-10",
+      "slope_deg": 14.6,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #8071",
+      "date": "2020-10",
+      "slope_deg": 16.7,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #8075",
+      "date": "2020-10",
+      "slope_deg": 27.2,
+      "lsi_molave": 4.2,
+      "lsi_dry": 3.0
+    },
+    {
+      "name": "Molave #8084",
+      "date": "2020-10",
+      "slope_deg": 34.5,
+      "lsi_molave": 4.6,
+      "lsi_dry": 3.4
+    },
+    {
+      "name": "Molave #8085",
+      "date": "2020-10",
+      "slope_deg": 18.0,
+      "lsi_molave": 3.5,
+      "lsi_dry": 2.3
+    },
+    {
+      "name": "Molave #8101",
+      "date": "2020-10",
+      "slope_deg": 23.1,
+      "lsi_molave": 3.6,
+      "lsi_dry": 2.4
     }
   ]
 }

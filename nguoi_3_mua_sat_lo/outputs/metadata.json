@@ -1,9 +1,4 @@
 {
-  "molave_mean_mm": 277.6,
-  "molave_max_mm": 314.9,
-  "dry_mean_mm": 0.6,
-  "dry_max_mm": 0.9,
-  "landslides_count": 10,
   "shared_thresholds_mm": [
     25.0,
     75.0,
@@ -135,5 +130,39 @@
       "date": "2020-10-31",
       "precip_mm": 53.8
     }
+  ],
+  "source": "Open-Meteo Archive, UTC+7, 9 queries, IDW and DEM adjustment from TerraGuard3D",
+  "distinct_locations": 6,
+  "dry_mean_mm": 0.6,
+  "dry_max_mm": 0.9,
+  "dry_unique_mean_mm": 0.62,
+  "dry_center_mm": 0.6,
+  "dry_score_counts": [
+    143250,
+    0,
+    0,
+    0,
+    0
+  ],
+  "molave_mean_mm": 277.6,
+  "molave_max_mm": 314.9,
+  "molave_unique_mean_mm": 280.08,
+  "molave_center_mm": 289.0,
+  "molave_score_counts": [
+    0,
+    0,
+    0,
+    884,
+    142366
+  ],
+  "landslides_count": 115,
+  "geometry_repairs": 6,
+  "study_area": "Khung DEM Trà Leng",
+  "crs": "EPSG:32648",
+  "bounds": [
+    823320.0,
+    1678230.0,
+    834780.0,
+    1689480.0
   ]
 }
