@@ -89,11 +89,21 @@ CREATE TABLE IF NOT EXISTS rainfall_snapshots (
 CREATE TABLE IF NOT EXISTS molave_landslides (
     landslide_id    SERIAL PRIMARY KEY,
     event_name      TEXT NOT NULL,
-    occurred_date   DATE NOT NULL,
+    occurred_date   DATE,
     severity        VARCHAR(64),
     elev_m          DOUBLE PRECISION NOT NULL,
     slope_deg       DOUBLE PRECISION NOT NULL,
     geom            geometry(PointZ, 32648) NOT NULL
+);
+-- Dùng được cho cả database đã tạo từ bản 10 điểm.
+ALTER TABLE molave_landslides ADD COLUMN IF NOT EXISTS occurred_month VARCHAR(7);
+ALTER TABLE molave_landslides ALTER COLUMN occurred_date DROP NOT NULL;
+ALTER TABLE molave_landslides DROP CONSTRAINT IF EXISTS molave_time_precision;
+ALTER TABLE molave_landslides ADD CONSTRAINT molave_time_precision CHECK (
+    (occurred_date IS NOT NULL OR occurred_month IS NOT NULL)
+    AND (occurred_month IS NULL OR occurred_month ~ '^[0-9]{4}-(0[1-9]|1[0-2])$')
+    AND (occurred_date IS NULL OR occurred_month IS NULL
+         OR to_char(occurred_date, 'YYYY-MM') = occurred_month)
 );
 CREATE INDEX IF NOT EXISTS idx_molave_landslides_geom ON molave_landslides USING GIST (geom);
 

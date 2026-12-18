@@ -42,6 +42,7 @@ from shared.grid_contract import (  # noqa: E402
     UTM_SRID,
     WGS84_SRID,
     compute_master_utm_grid,
+    grid_cell,
     reclassify_by_bins,
     save_utm_geotiff,
 )
@@ -245,25 +246,26 @@ def fetch_or_load_vectors_utm(
         con.close()
 
     # Load from local inputs/ and project onto EPSG:32648 with DEM Z elevations
-    inv_tr = ~grid["transform"]
-    h, w = dem.shape
+    def sample_z_utm(x, y, *, boundary_vertex=False):
+        return float(dem[grid_cell(grid, x, y, boundary_vertex=boundary_vertex)])
 
-    def sample_z_utm(x: float, y: float) -> float:
-        col, row = inv_tr * (x, y)
-        return float(dem[int(np.clip(round(row), 0, h - 1)), int(np.clip(round(col), 0, w - 1))])
+    def clipped_lines(path):
+        lines = gpd.read_file(path).to_crs(epsg=UTM_SRID)
+        lines = lines.clip(tuple(grid["bounds_utm"]), keep_geom_type=True, sort=True)
+        return lines.explode(ignore_index=True)
 
     bld_utm = gpd.read_file(raw_bld).to_crs(epsg=UTM_SRID)
     bld_utm["lod_level"] = "LOD1"
     bld_utm["base_elev_m"] = [round(sample_z_utm(g.centroid.x, g.centroid.y), 2) for g in bld_utm.geometry]
 
-    rd_utm = gpd.read_file(raw_rd).to_crs(epsg=UTM_SRID)
+    rd_utm = clipped_lines(raw_rd)
     rd_3d_geoms = [
-        LineString([(c[0], c[1], round(sample_z_utm(c[0], c[1]), 2)) for c in g.coords])
+        LineString([(c[0], c[1], round(sample_z_utm(c[0], c[1], boundary_vertex=True), 2)) for c in g.coords])
         for g in rd_utm.geometry
     ]
     rd_utm = rd_utm.set_geometry(rd_3d_geoms)
 
-    wt_utm = gpd.read_file(raw_wt).to_crs(epsg=UTM_SRID)
+    wt_utm = clipped_lines(raw_wt)
     return bld_utm, rd_utm, wt_utm
 
 
@@ -274,8 +276,6 @@ def generate_tra_leng_cross_section(cfg: dict, dem: np.ndarray, slope_deg: np.nd
     x1, y1 = to_utm.transform(cs["end_lon"], cs["end_lat"])
     lx, ly = to_utm.transform(cs["landslide_lon"], cs["landslide_lat"])
 
-    inv_tr = ~grid["transform"]
-    h, w = dem.shape
     n = int(cs["samples"])
     xs = np.linspace(x0, x1, n)
     ys = np.linspace(y0, y1, n)
@@ -283,13 +283,11 @@ def generate_tra_leng_cross_section(cfg: dict, dem: np.ndarray, slope_deg: np.nd
 
     rows = []
     for i in range(n):
-        col, row = inv_tr * (xs[i], ys[i])
-        ri = int(np.clip(round(row), 0, h - 1))
-        ci = int(np.clip(round(col), 0, w - 1))
+        ri, ci = grid_cell(grid, xs[i], ys[i])
         rows.append({
             "dist_m": round(float(dists[i]), 1),
-            "utm_x": round(float(xs[i]), 1),
-            "utm_y": round(float(ys[i]), 1),
+            "utm_x": round(float(xs[i]), 6),
+            "utm_y": round(float(ys[i]), 6),
             "elev_m": round(float(dem[ri, ci]), 1),
             "slope_deg": round(float(slope_deg[ri, ci]), 1),
         })
@@ -305,7 +303,7 @@ def generate_tra_leng_cross_section(cfg: dict, dem: np.ndarray, slope_deg: np.nd
     line_gdf.to_file(OUT_DIR / "tra_leng_cross_section_line.gpkg", driver="GPKG")
 
     with open(OUT_DIR / "tra_leng_cross_section.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["dist_m", "utm_x", "utm_y", "elev_m", "slope_deg"])
+        writer = csv.DictWriter(f, lineterminator="\n", fieldnames=["dist_m", "utm_x", "utm_y", "elev_m", "slope_deg"])
         writer.writeheader()
         writer.writerows(rows)
 

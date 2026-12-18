@@ -10,7 +10,8 @@ import type {
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+    const problem = await res.json().catch(() => null);
+    throw new Error(typeof problem?.detail === "string" ? problem.detail : `HTTP ${res.status}`);
   }
   return (await res.json()) as T;
 }

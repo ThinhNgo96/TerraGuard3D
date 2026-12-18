@@ -1,3 +1,9 @@
+-- Chạy bằng psql. Có thể truyền -v buffer_meters=... khi cần đổi khoảng cách.
+\if :{?buffer_meters}
+\else
+  \set buffer_meters 150
+\endif
+
 -- ============================================================================
 -- TerraGuard 3D (Trà Leng) — Truy vấn Không gian OGC ST_* (IE402 Ch7 & Ch8)
 -- Thực hiện trên hệ tọa độ phẳng EPSG:32648 (đơn vị mét).
@@ -12,8 +18,8 @@ SELECT
     ROUND(ST_Volume(ST_MakeSolid(b.geom_3d))::numeric, 1) AS the_tich_m3
 FROM buildings_3d b
 WHERE (
-    EXISTS (SELECT 1 FROM waterways w WHERE ST_DWithin(b.geom_2d, w.geom, :buffer_meters))
-    OR EXISTS (SELECT 1 FROM roads_3d r WHERE ST_DWithin(b.geom_2d, ST_Force2D(r.geom), :buffer_meters * 0.6))
+    EXISTS (SELECT 1 FROM waterways w WHERE ST_DWithin(b.geom_2d, w.geom, :'buffer_meters'::double precision))
+    OR EXISTS (SELECT 1 FROM roads_3d r WHERE ST_DWithin(b.geom_2d, ST_Force2D(r.geom), :'buffer_meters'::double precision * 0.6))
 )
 AND EXISTS (
     SELECT 1 FROM terrain_tin t WHERE t.slope_deg >= 20.0 AND ST_Intersects(b.geom_2d, ST_Force2D(t.geom))

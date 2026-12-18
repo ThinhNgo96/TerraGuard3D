@@ -1,4 +1,5 @@
 {
+  "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE",
   "ahp_weights": {
     "slope": 0.4,
     "lithology": 0.3,

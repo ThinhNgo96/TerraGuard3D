@@ -23,10 +23,10 @@ const LAYER_ITEMS: { key: keyof LayerVisibility; label: string; tag: string }[] 
   { key: "riskOverlay", label: "Bản đồ Nguy cơ 3 lớp (Raster)", tag: "DEM" },
   { key: "tinWireframe", label: "Lưới tam giác địa hình (Delaunay)", tag: "TIN" },
   { key: "buildings3d", label: "Công trình 3D (PolyhedralSurfaceZ)", tag: "B-Rep/UDM" },
-  { key: "bufferZones", label: "Vùng đệm an toàn (EPSG:32648)", tag: "BUFFER" },
+  { key: "bufferZones", label: "Vùng đệm phân tích (EPSG:32648)", tag: "BUFFER" },
   { key: "roads", label: "Mạng lưới giao thông 3D", tag: "VECTOR 3D" },
   { key: "waterways", label: "Mạng lưới thủy văn", tag: "VECTOR 2D" },
-  { key: "lithology", label: "Địa chất – Thạch học (Lithology)", tag: "POLYGON" },
+  { key: "lithology", label: "Thạch học mô phỏng", tag: "POLYGON" },
   { key: "landslides", label: "Vết sạt lở Bão Molave 2020", tag: "POINT Z" },
   { key: "crossSectionLine", label: "Tuyến mặt cắt Trà Leng (A→B)", tag: "LINE A-B" },
 ];
@@ -63,7 +63,7 @@ export const ControlDrawer: React.FC<ControlDrawerProps> = ({
           : "none";
 
   return (
-    <aside className="w-[310px] shrink-0 h-full overflow-y-auto bg-[#0F1623]/92 backdrop-blur-md border-r border-slate-800 p-3 flex flex-col gap-3 z-20">
+    <aside className="w-[310px] max-w-screen shrink-0 h-full overflow-y-auto bg-[#0F1623]/92 backdrop-blur-md border-r border-slate-800 p-3 flex flex-col gap-3 z-20">
       {/* 1. Người 1: DEM/TIN Terrain & Cross-section */}
       <section className="rounded-xl bg-slate-900/80 border border-slate-800 p-2.5 space-y-2.5">
         <div className="flex items-center justify-between">
@@ -106,7 +106,7 @@ export const ControlDrawer: React.FC<ControlDrawerProps> = ({
             type="range"
             min={1.0}
             max={3.0}
-            step={0.2}
+            step={0.1}
             value={exaggeration}
             onChange={(e) => onExaggerationChange(parseFloat(e.target.value))}
             className="w-full accent-purple-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"

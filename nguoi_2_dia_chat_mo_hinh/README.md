@@ -1,5 +1,7 @@
 # Người 2 – Địa chất và Mô hình MCDA 3 Lớp (Trà Leng, Nam Trà My)
 
+Ranh giới thạch học được mô phỏng từ DEM và độ dốc. Tên nhóm đá là quy ước cho đồ án, chưa được xác minh bằng bản đồ khảo sát.
+
 ## Dữ liệu đầu vào (`inputs/`) — Chỉnh sửa trực tiếp bằng Excel / Text Editor
 - `inputs/lithology_rules.csv`: Bảng phân loại nhóm đá (`Q_al`, `PR_kd`, `PZ_bg`, `FZ_tm`) và điểm số `1–5`.
 - `inputs/ahp_weights.csv`: Trọng số 3 lớp nhân tố (`slope`, `lithology`, `rain`).

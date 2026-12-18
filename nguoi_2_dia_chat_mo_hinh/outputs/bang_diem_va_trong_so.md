@@ -1,5 +1,7 @@
 # Bảng Giải thích Điểm số và Trọng số Mô hình MCDA 3 Lớp (Người 2)
 
+Nhóm mô phỏng ranh giới thạch học từ DEM và độ dốc. Các tên nhóm đá và điểm số là giả định của đồ án, chưa được kiểm chứng bằng bản đồ địa chất khảo sát.
+
 **Công thức chồng lớp (Map Algebra – IE402 Ch8):**
 $$LSI = 0.40 \times \text{Điểm Độ dốc} + 0.30 \times \text{Điểm Đá (Lithology)} + 0.30 \times \text{Điểm Mưa 3 ngày}$$
 
@@ -27,4 +29,4 @@ $$LSI = 0.40 \times \text{Điểm Độ dốc} + 0.30 \times \text{Điểm Đá 
 | **Thấp** | `< 2.2` | Sườn ổn định tương đối |
 | **Trung bình** | `2.2 – 3.0` | Theo dõi khi mưa kéo dài |
 | **Cao** | `3.0 – 3.8` | Nguy cơ sạt lở cao, cảnh báo dân cư |
-| **Rất cao** | `≥ 3.8` | Xung yếu đặc biệt, cần sơ tán khẩn cấp |
+| **Rất cao** | `≥ 3.8` | Nhóm có điểm LSI cao nhất trong mô hình |

@@ -39,6 +39,7 @@ from shared.grid_contract import (  # noqa: E402
     NGUOI_3_DIR,
     TRA_LENG_BBOX_WGS84,
     load_master_dem,
+    lsi_classes,
     read_utm_geotiff,
     save_utm_geotiff,
 )
@@ -130,7 +131,7 @@ def build_lithology_layer(lith_classes: list[dict], dem: np.ndarray, slope_deg: 
         geoms = [shape(g) for g, v in shapes(unit_idx, transform=tr) if int(v) == idx]
         if not geoms:
             continue
-        merged = unary_union(geoms).simplify(45.0, preserve_topology=True)
+        merged = unary_union(geoms)
         if merged.geom_type == "Polygon":
             merged = MultiPolygon([merged])
         records.append({
@@ -171,10 +172,7 @@ def run_weighted_overlay(slope_s: np.ndarray, lith_s: np.ndarray, rain_s: np.nda
 
 
 def plot_lsi_map(lsi: np.ndarray, title: str, out_png: Path) -> None:
-    cls_map = np.zeros(lsi.shape, dtype=np.uint8)
-    cls_map[(lsi >= 2.2) & (lsi < 3.0)] = 1
-    cls_map[(lsi >= 3.0) & (lsi < 3.8)] = 2
-    cls_map[lsi >= 3.8] = 3
+    cls_map = lsi_classes(lsi)
 
     cmap = ListedColormap(["#10b981", "#f59e0b", "#f97316", "#ef4444"])
     fig, ax = plt.subplots(figsize=(7.2, 6.2), dpi=160)
@@ -200,19 +198,12 @@ def plot_lsi_map(lsi: np.ndarray, title: str, out_png: Path) -> None:
 def plot_two_period_comparison(lsi_dry: np.ndarray, lsi_molave: np.ndarray, out_png: Path) -> None:
     cmap = ListedColormap(["#10b981", "#f59e0b", "#f97316", "#ef4444"])
 
-    def to_cls(arr):
-        c = np.zeros(arr.shape, dtype=np.uint8)
-        c[(arr >= 2.2) & (arr < 3.0)] = 1
-        c[(arr >= 3.0) & (arr < 3.8)] = 2
-        c[arr >= 3.8] = 3
-        return c
-
     fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.4), dpi=160)
-    axes[0].imshow(to_cls(lsi_dry), cmap=cmap, vmin=0, vmax=3)
+    axes[0].imshow(lsi_classes(lsi_dry), cmap=cmap, vmin=0, vmax=3)
     axes[0].set_title("Kỳ ít mưa (22–24/10/2020)", fontsize=11, fontweight="bold")
     axes[0].set_axis_off()
 
-    axes[1].imshow(to_cls(lsi_molave), cmap=cmap, vmin=0, vmax=3)
+    axes[1].imshow(lsi_classes(lsi_molave), cmap=cmap, vmin=0, vmax=3)
     axes[1].set_title("Bão Molave (26–28/10/2020)", fontsize=11, fontweight="bold")
     axes[1].set_axis_off()
 
@@ -236,6 +227,8 @@ def plot_two_period_comparison(lsi_dry: np.ndarray, lsi_molave: np.ndarray, out_
 
 def write_scoring_docs(lith_classes: list[dict], weights: dict[str, float], cr: float, clay_pct: float, soil_src: str) -> None:
     md = f"""# Bảng Giải thích Điểm số và Trọng số Mô hình MCDA 3 Lớp (Người 2)
+
+Nhóm mô phỏng ranh giới thạch học từ DEM và độ dốc. Các tên nhóm đá và điểm số là giả định của đồ án, chưa được kiểm chứng bằng bản đồ địa chất khảo sát.
 
 **Công thức chồng lớp (Map Algebra – IE402 Ch8):**
 $$LSI = {weights['slope']:.2f} \\times \\text{{Điểm Độ dốc}} + {weights['lithology']:.2f} \\times \\text{{Điểm Đá (Lithology)}} + {weights['rain']:.2f} \\times \\text{{Điểm Mưa 3 ngày}}$$
@@ -264,7 +257,7 @@ $$LSI = {weights['slope']:.2f} \\times \\text{{Điểm Độ dốc}} + {weights[
 | **Thấp** | `< 2.2` | Sườn ổn định tương đối |
 | **Trung bình** | `2.2 – 3.0` | Theo dõi khi mưa kéo dài |
 | **Cao** | `3.0 – 3.8` | Nguy cơ sạt lở cao, cảnh báo dân cư |
-| **Rất cao** | `≥ 3.8` | Xung yếu đặc biệt, cần sơ tán khẩn cấp |
+| **Rất cao** | `≥ 3.8` | Nhóm có điểm LSI cao nhất trong mô hình |
 """
     (OUT_DIR / "bang_diem_va_trong_so.md").write_text(md, encoding="utf-8")
 
@@ -328,7 +321,7 @@ def main(refresh: bool = False) -> None:
 
     write_qgis_project(OUT_DIR / "mo_hinh_mcda_qgis.qgs", "IE402 – Người 2: Địa chất & Mô hình MCDA 3 lớp", grid["bounds_utm"], qgis_layers)
     (OUT_DIR / "metadata.json").write_text(
-        json.dumps({"ahp_weights": weights, "ahp_cr": cr, "clay_pct": clay_pct, "soil_source": soil_src, "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
+        json.dumps({"lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE", "ahp_weights": weights, "ahp_cr": cr, "clay_pct": clay_pct, "soil_source": soil_src, "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"[Người 2] Hoàn thành! AHP CR={cr} | Soil clay={clay_pct}% ({soil_src})")
