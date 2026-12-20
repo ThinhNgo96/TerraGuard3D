@@ -169,7 +169,10 @@ def inspect_point(
 
     # Dùng đúng mã của ô thạch học đã tham gia tính LSI.
     rock = int(data.lithology_score[r, c])
-    unit = next(item for item in data.n2_meta["lithology_classes"] if item["score"] == rock)
+    unit = next(
+        (item for item in data.n2_meta["lithology_classes"] if item["score"] == rock),
+        {"code": "N/A", "name_vi": "Không xác định"},
+    )
     val_lsi = round(float(lsi[r, c]), 5)
     risk_label = LSI_LABELS[lsi_classes(val_lsi)]
     return {

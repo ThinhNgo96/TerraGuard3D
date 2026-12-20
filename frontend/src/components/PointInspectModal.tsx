@@ -55,7 +55,7 @@ export const PointInspectModal: React.FC<PointInspectModalProps> = ({
             <div className="bg-slate-900/90 rounded-lg p-2 border border-slate-800">
               <div className="text-slate-400 text-[10px]">Tổng hợp LSI</div>
               <div className="font-mono font-semibold text-amber-300">
-                {point.lsi} / 5.0
+                {Number(point.lsi).toFixed(2)} / 5.0
               </div>
             </div>
           </div>

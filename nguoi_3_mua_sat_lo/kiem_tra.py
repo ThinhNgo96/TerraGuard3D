@@ -54,8 +54,8 @@ for key, frame in table.groupby('ky'):
     assert frame.so_diem.sum() == len(slides)
     assert np.isclose(frame.ty_le_vet_pct.iloc[2:].sum(),results[key]['slide_high_pct'],atol=.001)
     with rasterio.open(model/f'lsi_{key}_utm48n.tif') as src:
-        pos = np.round(np.array(list(src.sample(zip(sites.geometry.x,sites.geometry.y)))).flatten(),4)
-        bg = np.round(src.read(1)[background],4)
+        pos = np.round(np.array(list(src.sample(zip(sites.geometry.x,sites.geometry.y)))).flatten(),5)
+        bg = np.round(src.read(1)[background],5)
     # Tính lại AUC bằng cách so điểm từng cặp. Hai điểm bằng nhau được tính 0,5.
     auc = np.mean([(bg < v).mean() + .5*(bg == v).mean() for v in pos])
     assert np.isclose(auc,results[key]['auc'],atol=.00005)

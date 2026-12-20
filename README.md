@@ -9,7 +9,7 @@
 
 ## 1. Cấu trúc 3 Phần việc Độc lập theo Thành viên
 
-Mỗi thành viên có thư mục riêng gồm `inputs/` (dữ liệu nguồn cục bộ để tự kiểm tra/chỉnh sửa), `config.json`, `run.py`, `README.md` và `outputs/` (GeoTIFF `EPSG:32648` 30m, `.gpkg`, `.qgs`, biểu đồ `.png`):
+Mỗi thành viên có thư mục riêng gồm `inputs/` (dữ liệu nguồn cục bộ để tự kiểm tra/chỉnh sửa), `run.py`, `README.md` và `outputs/` (GeoTIFF `EPSG:32648` 30m, `.gpkg`, `.qgs`, biểu đồ `.png`). Người 1 và Người 2 lưu tham số trong `config.json`; Người 3 cấu hình ngưỡng tại `inputs/rain_thresholds.csv` và tách các bước xử lý thành các module Python:
 
 | Thành viên | Thư mục | Nhiệm vụ & Bàn giao chính |
 |---|---|---|

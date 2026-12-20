@@ -1,6 +1,7 @@
 # Ứng dụng GIS 3D trong đánh giá nguy cơ sạt lở đất và cảnh báo thiên tai tại Trà Leng
 
-**IE402 – Hệ thống Thông tin Địa lý 3 chiều** · Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM
+**IE402 – Hệ thống Thông tin Địa lý 3 chiều** · Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM  
+**Mô hình & kỹ thuật GIS 3D:** Mô hình `DEM/TIN 2.5D`, `B-Rep/UDM LOD1` (`PolyhedralSurfaceZ`), Chồng lớp Raster đa tiêu chí (`Map Algebra` – AHP), Vùng đệm (`Buffer` trên `EPSG:32648`), Bài toán chiều thời gian (`Snapshot` – Ch6), CSDL không gian `PostGIS` (`GiST R-Tree`, `OGC ST_*` – Ch7), WebGIS 3D (`CesiumJS`) & `QGIS 3D`.
 
 ## 1. Khu vực và câu hỏi nghiên cứu
 
@@ -14,15 +15,15 @@ Khung DEM có 382 cột và 375 hàng, mỗi ô rộng 30 × 30 m. Tổng diện
 | [Người 2](../nguoi_2_dia_chat_mo_hinh/README.md) | Mô phỏng thạch học, lập bảng điểm và chồng lớp | Raster điểm đá, mô hình QGIS, ba bản đồ LSI |
 | [Người 3](../nguoi_3_mua_sat_lo/BAO_CAO.md) | Tổng hợp mưa, xử lý kiểm kê sạt lở, kiểm chứng theo điểm và diện tích | Mưa hai kỳ, 115 đa giác và điểm đại diện, kết quả ROC-AUC |
 
-## 2. Quy trình phân tích không gian
+## 2. Quy trình phân tích không gian 6 bước (IE402 – Chương 8)
 
-### Bước 1. Chọn hai kỳ để so sánh
+### Bước 1. Xác định vấn đề & Chọn hai kỳ `Snapshot` (IE402 Ch6)
 
 Nhóm dùng cùng địa hình, thạch học và trọng số cho hai khoảng ba ngày. Kỳ 22–24/10 có ít mưa. Kỳ 26–28/10 bao gồm ngày xảy ra sạt lở ở Trà Leng. Nhóm cũng chạy một raster mưa mẫu do người 2 tạo để thử mô hình. Kịch bản mẫu không gắn với một đợt mưa quan trắc.
 
-### Bước 2. Chuẩn bị và kiểm tra dữ liệu
+### Bước 2. Chuẩn bị và kiểm tra dữ liệu (`DEM/TIN 2.5D`, `B-Rep/UDM LOD1`, `LineStringZ`)
 
-**Địa hình.** DEM Copernicus GLO-30 có cao độ từ 162,3 đến 1.712 m, trung bình 715 m. Độ dốc trung bình là 23,9°, lớn nhất 61,5°. Nhóm dựng TIN Delaunay từ 1.791 đỉnh, tạo 3.471 tam giác. Mỗi vị trí có một cao độ nên DEM và TIN biểu diễn địa hình 2,5D. Công trình được dựng thành khối LOD1 từ mặt bằng và chiều cao.
+**Địa hình.** DEM Copernicus GLO-30 có cao độ từ 162,3 đến 1.712 m, trung bình 715 m. Độ dốc trung bình là 23,9°, lớn nhất 61,5°. Nhóm dựng TIN Delaunay từ 1.791 đỉnh, tạo 3.471 tam giác. Mỗi vị trí có một cao độ nên DEM và TIN biểu diễn địa hình 2,5D. Công trình được dựng thành khối `B-Rep/UDM LOD1` (`PolyhedralSurfaceZ` trong PostGIS) từ mặt bằng và chiều cao; mạng lưới đường giao thông biểu diễn dưới dạng `LineStringZ`.
 
 Trong dữ liệu Overture của nhóm có 1.200 công trình, 78 đối tượng đường và 102 đối tượng thủy văn. Một số tuyến đi ra rồi quay lại khung DEM. Sau khi cắt theo khung và tách các phần rời nhau, nhóm thu được **79 đoạn đường và 106 đoạn thủy văn**. Tại mỗi vị trí, nhóm lấy giá trị của ô chứa điểm. Tuyến mặt cắt A–B dài 2.315,7 m, gồm 80 mẫu, cao độ từ 706,4 đến 923,0 m.
 
@@ -36,15 +37,15 @@ Trong dữ liệu Overture của nhóm có 1.200 công trình, 78 đối tượn
 
 Trong [phụ lục S1 của Das và cộng sự](https://doi.org/10.1371/journal.pone.0308494.s002), có 121 bản ghi trong khung. Nhóm giữ 115 đa giác có mã Landslide bằng 1, sửa 6 hình học chưa hợp lệ, lấy một điểm bên trong mỗi đa giác và gán cao độ từ DEM. Các điểm chỉ xác định đến tháng 10/2020.
 
-### Bước 3. Chấm điểm và chồng lớp
+### Bước 3. Chọn phương pháp, Chấm điểm & Chồng lớp Raster (`Map Algebra` – trọng số AHP)
 
-Độ dốc và lượng mưa bắt đầu ở mức 1. Mỗi lần vượt một mốc, điểm tăng thêm một bậc. Các mốc độ dốc là 10°, 20°, 30°, 40°. Các mốc mưa là 25, 75, 150, 250 mm trong ba ngày. Nhóm dùng bộ trọng số mặc định trong [bảng AHP](../nguoi_2_dia_chat_mo_hinh/inputs/ahp_weights.csv).
+Độ dốc và lượng mưa bắt đầu ở mức 1. Mỗi lần vượt một mốc, điểm tăng thêm một bậc. Các mốc độ dốc là 10°, 20°, 30°, 40°. Các mốc mưa là 25, 75, 150, 250 mm trong ba ngày. Nhóm áp dụng phép chồng lớp Raster (`Map Algebra`) với bộ trọng số mặc định trong [bảng AHP](../nguoi_2_dia_chat_mo_hinh/inputs/ahp_weights.csv).
 
 **LSI = 0,40 × điểm độ dốc + 0,30 × điểm thạch học + 0,30 × điểm mưa.**
 
-Ma trận so sánh được dựng từ tỷ số giữa các trọng số nên CR bằng 0. Kết quả này phản ánh cách dựng ma trận. Để xem mô hình có phân biệt được các vị trí sạt lở hay không, nhóm kiểm chứng riêng ở bước 5.
+Ma trận so sánh được dựng từ tỷ số giữa các trọng số nên `CR = 0.000` (`< 0.10`). Kết quả này phản ánh cách dựng ma trận. Để xem mô hình có phân biệt được các vị trí sạt lở hay không, nhóm kiểm chứng riêng ở bước 5.
 
-### Bước 4. So sánh bản đồ và thống kê hạ tầng
+### Bước 4. Thực hiện phân tích — So sánh 2 kỳ `Snapshot` & Vùng đệm (`Buffer` trên `EPSG:32648`)
 
 ![So sánh phân vùng hai kỳ mưa](../nguoi_2_dia_chat_mo_hinh/outputs/lsi_so_sanh_2_ky_map.png)
 
@@ -67,7 +68,7 @@ Nhóm cộng diện tích trước khi làm tròn nên tổng có thể lệch 0
 
 Một công trình được tính khi mặt bằng giao vùng đệm và LSI tại trọng tâm từ 2,8 trở lên. Khi thanh điều chỉnh ở 150 m, vùng đệm sông suối là 150 m và vùng đệm đường là 90 m. Với đường, nhóm tính cả chiều dài mỗi đoạn đủ điều kiện tại trọng tâm. Đây là ước lượng theo đoạn, chưa đo phần đường giao từng ô nguy cơ.
 
-### Bước 5. Đối chiếu với vết sạt lở
+### Bước 5. Đánh giá & Kiểm chứng ROC-AUC với 115 vết sạt lở Molave
 
 ![Các điểm, đa giác và kết quả kiểm chứng](../nguoi_3_mua_sat_lo/outputs/kiem_chung_molave_vs_it_mua.png)
 
@@ -84,11 +85,11 @@ Nhóm so sánh 115 điểm đại diện với 142.740 ô nền nằm ngoài cá
 
 Trong kỳ Molave, 142.366 trên 143.250 ô nhận 5 điểm mưa. So với kỳ ít mưa, LSI của các ô này cùng tăng 1,2 điểm. Nhiều ô vượt ngưỡng 3 nhưng thứ tự xếp hạng giữa các ô thay đổi rất ít. Vì vậy, dù 109 điểm nằm trong vùng cao hoặc rất cao, AUC chỉ tăng 0,0002 và **chưa đạt mục tiêu 0,70**. Tỷ lệ 94,78% không phải độ chính xác dự báo.
 
-### Bước 6. Trình bày và kiểm tra trên WebGIS
+### Bước 6. Trình bày kết quả trên WebGIS 3D (`CesiumJS`), `QGIS 3D` & CSDL không gian `PostGIS` (IE402 Ch7)
 
 Có thể thử vết 3632 tại 108,017526°Đ, 15,257324°B. LSI tăng từ 2,7 lên 3,9 khi chuyển từ kỳ ít mưa sang Molave. Vết 5310 trong kỳ ít mưa đạt đúng 3,8 nên thuộc cấp rất cao. Nhóm đối chiếu 230 lượt tra cứu trên hai kỳ với [bảng từng vết](../nguoi_3_mua_sat_lo/outputs/doi_chieu_tung_vet.csv) và các raster. Cả 230 lượt khớp về cao độ, độ dốc, LSI và cấp nguy cơ.
 
-WebGIS đọc GeoTIFF và GeoPackage qua FastAPI. Phần [PostGIS](IE402_DATABASE_DESIGN.md) minh họa truy vấn không gian độc lập. Với vùng đệm mặc định và điều kiện giao tam giác dốc từ 20°, truy vấn SQL đầu tiên trả 150 công trình. Tiêu chí này khác với ngưỡng LSI của bảng ở bước 4.
+WebGIS 3D (`CesiumJS`) đọc GeoTIFF và GeoPackage qua FastAPI; song song, các dự án `QGIS 3D` cho phép từng thành viên mở và kiểm tra trực tiếp. Phần [PostGIS](IE402_DATABASE_DESIGN.md) hiện thực kiến trúc dữ liệu IE402 Chương 7 với chỉ mục không gian `GiST R-Tree` và các hàm **OGC `ST_*`** (`ST_DWithin`, `ST_Intersects`, `ST_3DIntersects`, `ST_Volume`, `ST_Within`). Với vùng đệm `Buffer` mặc định trên hệ tọa độ phẳng `EPSG:32648` và điều kiện giao tam giác dốc từ 20°, truy vấn SQL đầu tiên trả 150 công trình. Tiêu chí này khác với ngưỡng LSI của bảng ở bước 4.
 
 ## 3. Kết luận
 
